@@ -1,0 +1,189 @@
+<mxfile host="app.diagrams.net" agent="GreenRoots design" version="24.7.17">
+  <diagram id="Use_Case_Diagram" name="Use Case Diagram">
+    <mxGraphModel dx="1400" dy="900" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1240" pageHeight="1190" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="c2" value="GreenRoots Allotment Management System" style="rounded=0;whiteSpace=wrap;html=1;verticalAlign=top;fontStyle=1;fillColor=none;strokeWidth=1.5;spacingTop=6;fontSize=14;" vertex="1" parent="1">
+          <mxGeometry x="300.0" y="50.0" width="900.0" height="1110.0" as="geometry" />
+        </mxCell>
+        <mxCell id="c3" value="View Plot Occupancy (occupied / available)" style="ellipse;whiteSpace=wrap;html=1;fontSize=12;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="1">
+          <mxGeometry x="360.0" y="100.0" width="270.0" height="52.0" as="geometry" />
+        </mxCell>
+        <mxCell id="c4" value="View Plot Holder Details &amp;amp; Allocations" style="ellipse;whiteSpace=wrap;html=1;fontSize=12;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="1">
+          <mxGeometry x="360.0" y="164.0" width="270.0" height="52.0" as="geometry" />
+        </mxCell>
+        <mxCell id="c5" value="View Charges &amp;amp; Payment History" style="ellipse;whiteSpace=wrap;html=1;fontSize=12;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="1">
+          <mxGeometry x="360.0" y="228.0" width="270.0" height="52.0" as="geometry" />
+        </mxCell>
+        <mxCell id="c6" value="View Outstanding Balances" style="ellipse;whiteSpace=wrap;html=1;fontSize=12;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="1">
+          <mxGeometry x="360.0" y="292.0" width="270.0" height="52.0" as="geometry" />
+        </mxCell>
+        <mxCell id="c7" value="View Site Summary Report" style="ellipse;whiteSpace=wrap;html=1;fontSize=12;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="1">
+          <mxGeometry x="360.0" y="356.0" width="270.0" height="52.0" as="geometry" />
+        </mxCell>
+        <mxCell id="c8" value="Manage Announcements" style="ellipse;whiteSpace=wrap;html=1;fontSize=12;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="1">
+          <mxGeometry x="360.0" y="420.0" width="270.0" height="52.0" as="geometry" />
+        </mxCell>
+        <mxCell id="c9" value="Manage Allotment Sites &amp;amp; Site Manager" style="ellipse;whiteSpace=wrap;html=1;fontSize=12;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="1">
+          <mxGeometry x="360.0" y="506.0" width="270.0" height="52.0" as="geometry" />
+        </mxCell>
+        <mxCell id="c10" value="Manage Shared Facilities" style="ellipse;whiteSpace=wrap;html=1;fontSize=12;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="1">
+          <mxGeometry x="360.0" y="570.0" width="270.0" height="52.0" as="geometry" />
+        </mxCell>
+        <mxCell id="c11" value="Manage Plots" style="ellipse;whiteSpace=wrap;html=1;fontSize=12;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="1">
+          <mxGeometry x="360.0" y="634.0" width="270.0" height="52.0" as="geometry" />
+        </mxCell>
+        <mxCell id="c12" value="Manage Plot Holders (Standard / Concessionary)" style="ellipse;whiteSpace=wrap;html=1;fontSize=12;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="1">
+          <mxGeometry x="360.0" y="698.0" width="270.0" height="52.0" as="geometry" />
+        </mxCell>
+        <mxCell id="c13" value="Allocate Plot" style="ellipse;whiteSpace=wrap;html=1;fontSize=12;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="1">
+          <mxGeometry x="360.0" y="762.0" width="270.0" height="52.0" as="geometry" />
+        </mxCell>
+        <mxCell id="c14" value="Modify or End Allocation" style="ellipse;whiteSpace=wrap;html=1;fontSize=12;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="1">
+          <mxGeometry x="360.0" y="826.0" width="270.0" height="52.0" as="geometry" />
+        </mxCell>
+        <mxCell id="c15" value="Record Payment" style="ellipse;whiteSpace=wrap;html=1;fontSize=12;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="1">
+          <mxGeometry x="360.0" y="890.0" width="270.0" height="52.0" as="geometry" />
+        </mxCell>
+        <mxCell id="c16" value="Export / Import Data (JSON, CSV)" style="ellipse;whiteSpace=wrap;html=1;fontSize=12;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="1">
+          <mxGeometry x="360.0" y="954.0" width="270.0" height="52.0" as="geometry" />
+        </mxCell>
+        <mxCell id="c17" value="Site Manager" style="shape=umlActor;verticalLabelPosition=bottom;verticalAlign=top;html=1;outlineConnect=0;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="120.0" y="230.0" width="34.0" height="66.0" as="geometry" />
+        </mxCell>
+        <mxCell id="c18" value="Administrator" style="shape=umlActor;verticalLabelPosition=bottom;verticalAlign=top;html=1;outlineConnect=0;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="120.0" y="760.0" width="34.0" height="66.0" as="geometry" />
+        </mxCell>
+        <mxCell id="c34" value="Validate Allocation Rules (BR-01 – BR-05)" style="ellipse;whiteSpace=wrap;html=1;fontSize=12;fillColor=#d5e8d4;strokeColor=#82b366;" vertex="1" parent="1">
+          <mxGeometry x="870.0" y="692.0" width="270.0" height="52.0" as="geometry" />
+        </mxCell>
+        <mxCell id="c35" value="Calculate Maintenance Charge" style="ellipse;whiteSpace=wrap;html=1;fontSize=12;fillColor=#d5e8d4;strokeColor=#82b366;" vertex="1" parent="1">
+          <mxGeometry x="870.0" y="770.0" width="270.0" height="52.0" as="geometry" />
+        </mxCell>
+        <mxCell id="c36" value="Generate Receipt" style="ellipse;whiteSpace=wrap;html=1;fontSize=12;fillColor=#d5e8d4;strokeColor=#82b366;" vertex="1" parent="1">
+          <mxGeometry x="870.0" y="930.0" width="270.0" height="52.0" as="geometry" />
+        </mxCell>
+        <mxCell id="c37" value="Set Up Instalment Plan" style="ellipse;whiteSpace=wrap;html=1;fontSize=12;fillColor=#d5e8d4;strokeColor=#82b366;" vertex="1" parent="1">
+          <mxGeometry x="870.0" y="1008.0" width="270.0" height="52.0" as="geometry" />
+        </mxCell>
+        <mxCell id="c38" value="Update Outstanding Balance" style="ellipse;whiteSpace=wrap;html=1;fontSize=12;fillColor=#d5e8d4;strokeColor=#82b366;" vertex="1" parent="1">
+          <mxGeometry x="870.0" y="852.0" width="270.0" height="52.0" as="geometry" />
+        </mxCell>
+        <mxCell id="c39" value="Select Site" style="ellipse;whiteSpace=wrap;html=1;fontSize=12;fillColor=#d5e8d4;strokeColor=#82b366;" vertex="1" parent="1">
+          <mxGeometry x="870.0" y="316.0" width="270.0" height="52.0" as="geometry" />
+        </mxCell>
+        <mxCell id="c47" value="Extension point: payment arrangement. Instalment plan applies when the charge is paid in 2–4 instalments." style="shape=note;whiteSpace=wrap;html=1;size=14;fillColor=#fff2cc;strokeColor=#d6b656;align=left;spacingLeft=6;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="870.0" y="1074.0" width="270.0" height="61.0" as="geometry" />
+        </mxCell>
+        <mxCell id="c48" value="Administrator inherits every Site Manager use case (actor generalisation). Plot holders are data subjects, not system users: the office records their payments." style="shape=note;whiteSpace=wrap;html=1;size=14;fillColor=#fff2cc;strokeColor=#d6b656;align=left;spacingLeft=6;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="20.0" y="900.0" width="250.0" height="76.0" as="geometry" />
+        </mxCell>
+        <mxCell id="c49" value="" style="whiteSpace=wrap;html=1;fontSize=12;fillColor=#dae8fc;strokeColor=#6c8ebf;align=center;spacingLeft=6;rounded=0;" vertex="1" parent="1">
+          <mxGeometry x="870.0" y="100.0" width="26.0" height="16.0" as="geometry" />
+        </mxCell>
+        <mxCell id="c51" value="" style="whiteSpace=wrap;html=1;fontSize=12;fillColor=#d5e8d4;strokeColor=#82b366;align=center;spacingLeft=6;rounded=0;" vertex="1" parent="1">
+          <mxGeometry x="870.0" y="126.0" width="26.0" height="16.0" as="geometry" />
+        </mxCell>
+        <mxCell id="t1" value="GreenRoots Allotment Management System – Use Case Diagram  ·  v1.0, Sprint 1, 24 Nov 2026" style="text;html=1;align=left;verticalAlign=middle;fontSize=15;fontColor=#000000;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="30.0" y="12.0" width="800.0" height="24.0" as="geometry" />
+        </mxCell>
+        <mxCell id="t50" value="Primary use case (started by an actor)" style="text;html=1;align=left;verticalAlign=middle;fontSize=12;fontColor=#000000;" vertex="1" parent="1">
+          <mxGeometry x="902.0" y="96.0" width="280.0" height="24.0" as="geometry" />
+        </mxCell>
+        <mxCell id="t52" value="Included / extending use case" style="text;html=1;align=left;verticalAlign=middle;fontSize=12;fontColor=#000000;" vertex="1" parent="1">
+          <mxGeometry x="902.0" y="122.0" width="280.0" height="24.0" as="geometry" />
+        </mxCell>
+        <mxCell id="e19" value="" style="endArrow=block;endFill=0;endSize=14;exitX=0.5000;exitY=0.0000;exitDx=0;exitDy=0;html=1;rounded=0;fontSize=11;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="c18">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="137.0" y="332.0" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e20" value="" style="endArrow=none;exitX=1.1176;exitY=0.4545;exitDx=0;exitDy=0;entryX=0.0000;entryY=0.5000;entryDx=0;entryDy=0;html=1;rounded=0;fontSize=11;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="c17" target="c3">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e21" value="" style="endArrow=none;exitX=1.1176;exitY=0.4545;exitDx=0;exitDy=0;entryX=0.0000;entryY=0.5000;entryDx=0;entryDy=0;html=1;rounded=0;fontSize=11;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="c17" target="c4">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e22" value="" style="endArrow=none;exitX=1.1176;exitY=0.4545;exitDx=0;exitDy=0;entryX=0.0000;entryY=0.5000;entryDx=0;entryDy=0;html=1;rounded=0;fontSize=11;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="c17" target="c5">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e23" value="" style="endArrow=none;exitX=1.1176;exitY=0.4545;exitDx=0;exitDy=0;entryX=0.0000;entryY=0.5000;entryDx=0;entryDy=0;html=1;rounded=0;fontSize=11;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="c17" target="c6">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e24" value="" style="endArrow=none;exitX=1.1176;exitY=0.4545;exitDx=0;exitDy=0;entryX=0.0000;entryY=0.5000;entryDx=0;entryDy=0;html=1;rounded=0;fontSize=11;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="c17" target="c7">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e25" value="" style="endArrow=none;exitX=1.1176;exitY=0.4545;exitDx=0;exitDy=0;entryX=0.0000;entryY=0.5000;entryDx=0;entryDy=0;html=1;rounded=0;fontSize=11;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="c17" target="c8">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e26" value="" style="endArrow=none;exitX=1.1176;exitY=0.4545;exitDx=0;exitDy=0;entryX=0.0000;entryY=0.5000;entryDx=0;entryDy=0;html=1;rounded=0;fontSize=11;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="c18" target="c9">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e27" value="" style="endArrow=none;exitX=1.1176;exitY=0.4545;exitDx=0;exitDy=0;entryX=0.0000;entryY=0.5000;entryDx=0;entryDy=0;html=1;rounded=0;fontSize=11;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="c18" target="c10">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e28" value="" style="endArrow=none;exitX=1.1176;exitY=0.4545;exitDx=0;exitDy=0;entryX=0.0000;entryY=0.5000;entryDx=0;entryDy=0;html=1;rounded=0;fontSize=11;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="c18" target="c11">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e29" value="" style="endArrow=none;exitX=1.1176;exitY=0.4545;exitDx=0;exitDy=0;entryX=0.0000;entryY=0.5000;entryDx=0;entryDy=0;html=1;rounded=0;fontSize=11;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="c18" target="c12">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e30" value="" style="endArrow=none;exitX=1.1176;exitY=0.4545;exitDx=0;exitDy=0;entryX=0.0000;entryY=0.5000;entryDx=0;entryDy=0;html=1;rounded=0;fontSize=11;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="c18" target="c13">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e31" value="" style="endArrow=none;exitX=1.1176;exitY=0.4545;exitDx=0;exitDy=0;entryX=0.0000;entryY=0.5000;entryDx=0;entryDy=0;html=1;rounded=0;fontSize=11;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="c18" target="c14">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e32" value="" style="endArrow=none;exitX=1.1176;exitY=0.4545;exitDx=0;exitDy=0;entryX=0.0000;entryY=0.5000;entryDx=0;entryDy=0;html=1;rounded=0;fontSize=11;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="c18" target="c15">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e33" value="" style="endArrow=none;exitX=1.1176;exitY=0.4545;exitDx=0;exitDy=0;entryX=0.0000;entryY=0.5000;entryDx=0;entryDy=0;html=1;rounded=0;fontSize=11;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="c18" target="c16">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e40" value="" style="endArrow=open;endFill=0;endSize=10;dashed=1;exitX=1.0000;exitY=0.5000;exitDx=0;exitDy=0;entryX=0.0000;entryY=0.5000;entryDx=0;entryDy=0;html=1;rounded=0;fontSize=11;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="c13" target="c34">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="t53" value="«include»" style="text;html=1;align=center;verticalAlign=middle;fontSize=11;labelBackgroundColor=#ffffff;" vertex="1" parent="1">
+          <mxGeometry x="722.4" y="734.5" width="55.1" height="17.0" as="geometry" />
+        </mxCell>
+        <mxCell id="e41" value="" style="endArrow=open;endFill=0;endSize=10;dashed=1;exitX=1.0000;exitY=0.5000;exitDx=0;exitDy=0;entryX=0.0000;entryY=0.5000;entryDx=0;entryDy=0;html=1;rounded=0;fontSize=11;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="c13" target="c35">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="t54" value="«include»" style="text;html=1;align=center;verticalAlign=middle;fontSize=11;labelBackgroundColor=#ffffff;" vertex="1" parent="1">
+          <mxGeometry x="722.4" y="773.5" width="55.1" height="17.0" as="geometry" />
+        </mxCell>
+        <mxCell id="e42" value="" style="endArrow=open;endFill=0;endSize=10;dashed=1;exitX=1.0000;exitY=0.5000;exitDx=0;exitDy=0;entryX=0.0000;entryY=0.5000;entryDx=0;entryDy=0;html=1;rounded=0;fontSize=11;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="c15" target="c36">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="t55" value="«include»" style="text;html=1;align=center;verticalAlign=middle;fontSize=11;labelBackgroundColor=#ffffff;" vertex="1" parent="1">
+          <mxGeometry x="722.4" y="917.5" width="55.1" height="17.0" as="geometry" />
+        </mxCell>
+        <mxCell id="e43" value="" style="endArrow=open;endFill=0;endSize=10;dashed=1;exitX=1.0000;exitY=0.5000;exitDx=0;exitDy=0;entryX=0.0000;entryY=0.5000;entryDx=0;entryDy=0;html=1;rounded=0;fontSize=11;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="c15" target="c38">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="t56" value="«include»" style="text;html=1;align=center;verticalAlign=middle;fontSize=11;labelBackgroundColor=#ffffff;" vertex="1" parent="1">
+          <mxGeometry x="722.4" y="878.5" width="55.1" height="17.0" as="geometry" />
+        </mxCell>
+        <mxCell id="e44" value="" style="endArrow=open;endFill=0;endSize=10;dashed=1;exitX=0.0000;exitY=0.5000;exitDx=0;exitDy=0;entryX=1.0000;entryY=0.5000;entryDx=0;entryDy=0;html=1;rounded=0;fontSize=11;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="c37" target="c15">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="t57" value="«extend»" style="text;html=1;align=center;verticalAlign=middle;fontSize=11;labelBackgroundColor=#ffffff;" vertex="1" parent="1">
+          <mxGeometry x="723.3" y="978.5" width="53.3" height="17.0" as="geometry" />
+        </mxCell>
+        <mxCell id="e45" value="" style="endArrow=open;endFill=0;endSize=10;dashed=1;exitX=1.0000;exitY=0.5000;exitDx=0;exitDy=0;entryX=0.0000;entryY=0.5000;entryDx=0;entryDy=0;html=1;rounded=0;fontSize=11;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="c7" target="c39">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="t58" value="«include»" style="text;html=1;align=center;verticalAlign=middle;fontSize=11;labelBackgroundColor=#ffffff;" vertex="1" parent="1">
+          <mxGeometry x="722.4" y="343.5" width="55.1" height="17.0" as="geometry" />
+        </mxCell>
+        <mxCell id="e46" value="" style="endArrow=open;endFill=0;endSize=10;dashed=1;exitX=1.0000;exitY=0.5000;exitDx=0;exitDy=0;entryX=0.0000;entryY=0.5000;entryDx=0;entryDy=0;html=1;rounded=0;fontSize=11;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="c3" target="c39">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="t59" value="«include»" style="text;html=1;align=center;verticalAlign=middle;fontSize=11;labelBackgroundColor=#ffffff;" vertex="1" parent="1">
+          <mxGeometry x="722.4" y="215.5" width="55.1" height="17.0" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

@@ -1,0 +1,24 @@
+# UML Diagrams (Sprint 1 – Design)
+
+Every diagram has an editable **draw.io source** (`.drawio`, which you can open at [app.diagrams.net](https://app.diagrams.net) or in draw.io Desktop) and a **PNG export** for the report.
+
+| Diagram | Purpose | Source | Image |
+|---|---|---|---|
+| Use case diagram | Actors (Administrator, Site Manager) and system functions, with «include»/«extend» relationships | [`use_case_diagram.drawio`](use_case_diagram.drawio) | [PNG](use_case_diagram.png) |
+| Domain class diagram | Domain model: classes, attributes, methods, inheritance, composition, associations, multiplicities, enumerations | [`class_diagram_domain.drawio`](class_diagram_domain.drawio) | [PNG](class_diagram_domain.png) |
+| Architecture class diagram | Layered architecture (presentation, business logic, data access), services and design patterns | [`class_diagram_architecture.drawio`](class_diagram_architecture.drawio) | [PNG](class_diagram_architecture.png) |
+| Sequence diagram – Allocate Plot | Object interactions for the main business rule (US-05/US-06), including the error branch | [`sequence_allocate_plot.drawio`](sequence_allocate_plot.drawio) | [PNG](sequence_allocate_plot.png) |
+
+The design is explained and justified in [`../design/design_document.md`](../design/design_document.md).
+
+## Use Case Diagram
+![Use case diagram](use_case_diagram.png)
+
+## Domain Class Diagram
+![Domain class diagram](class_diagram_domain.png)
+
+## Architecture Class Diagram
+![Architecture class diagram](class_diagram_architecture.png)
+
+## Sequence Diagram – Allocate Plot
+![Sequence diagram](sequence_allocate_plot.png)
