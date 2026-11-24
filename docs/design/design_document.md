@@ -1,0 +1,182 @@
+# Design Document – GreenRoots Allotment Management System
+
+| Item | Detail |
+|---|---|
+| Module | CPS7002 Software Design and Development – Assessment 2 |
+| Version | 1.0 (Sprint 1 – Design) |
+| Date | 24 November 2026 |
+| Inputs | [Requirements analysis](../requirements/requirements_analysis.md), [Project plan](../planning/project_plan.md) |
+| Diagrams | [docs/diagrams](../diagrams/README.md) |
+
+---
+
+## 1. Purpose
+
+This document turns the requirements into an **object-oriented design** that the implementation in Sprints 2–4 follows. It explains:
+- the class structure
+- how the objects relate to each other
+- the design principles and patterns used
+- the main design decisions and the reasons for them
+
+## 2. Diagrams Produced
+
+| # | Diagram | What it shows |
+|---|---|---|
+| D1 | [Use case diagram](../diagrams/use_case_diagram.png) | 2 actors, 14 primary use cases, 6 included/extending use cases |
+| D2 | [Domain class diagram](../diagrams/class_diagram_domain.png) | 17 domain classes and 6 enumerations |
+| D3 | [Architecture class diagram](../diagrams/class_diagram_architecture.png) | Layers, services, facade, factories, repositories |
+| D4 | [Sequence diagram – Allocate Plot](../diagrams/sequence_allocate_plot.png) | Message flow and the error branch for invalid allocations |
+
+---
+
+## 3. Architecture
+
+The system uses a **layered (3-tier) architecture**, as covered in the module's Software Architecture notes and the week 9 lab (SDA2).
+
+| Layer | Package | Responsibility | May depend on |
+|---|---|---|---|
+| Presentation | `greenroots/presentation` | Tkinter windows and forms. Displays data and collects input. **No business rules.** | Business layer (through the facade only), models |
+| Business logic | `greenroots/business` | Validation, business rules (BR-01 to BR-12), charge calculation, payments, reports | Data access layer, models |
+| Data access | `greenroots/data_access` | Stores and retrieves objects in **in-memory** dictionaries. Optional user-initiated export. | Models |
+| Domain models | `greenroots/models` | Entities and value objects shared by all layers | – |
+
+**Dependency rule:** calls only go downwards. The data access layer never imports the business or presentation layers, and the presentation layer never touches repositories directly.
+
+**Composition root:** `main.py` creates the repositories, then the services, then the facade, then the main window, passing each dependency through the constructor (dependency injection). This is the only place where concrete classes are connected.
+
+---
+
+## 4. Domain Model
+
+### 4.1 Class responsibilities
+
+| Class | Responsibility (single reason to change) |
+|---|---|
+| `Person` *(abstract)* | Common identity and contact details, validated in setters |
+| `SiteManager` | A person who oversees one or more sites |
+| `PlotHolder` *(abstract)* | A person who rents plots. Defines the membership-specific rules as abstract methods. |
+| `StandardMember` / `ConcessionaryMember` | Membership rules: maximum active plots (2 / 1) and rent discount (0% / 50%) |
+| `AllotmentSite` | Owns its plots and facilities. Creates plots (GRASP Creator). Reports its occupancy. |
+| `Plot` | Knows its own size, location and status (GRASP Information Expert: `is_available()`) |
+| `Facility` | A shared facility at a site |
+| `Announcement` | A site notice with a title, description, category and publication date |
+| `Allocation` | Links one plot holder to one plot from a start date. Keeps its history when ended. |
+| `MaintenanceCharge` | The annual charge for an allocation: totals, payments made, outstanding balance and status |
+| `ChargeBreakdown` *(value object)* | Plot rent, facilities levy and concession discount in pence |
+| `PaymentPlan` *(abstract)*, `OneOffPlan`, `InstalmentPlan` | Payment arrangement: how the total is split into instalments |
+| `Payment` | One transaction: reference, date, amount, method, instalment number |
+| `Receipt` | Payment confirmation that can be rendered as text |
+
+### 4.2 Relationships and why each type was chosen
+
+| Relationship | Type | Justification |
+|---|---|---|
+| `AllotmentSite` ◆ `Plot` (1 to 0..*) | **Composition** | A plot cannot exist without its site. Removing a site removes its plots (guarded by BR-06). |
+| `AllotmentSite` ◆ `Facility` (1 to 0..*) | **Composition** | Facilities belong to exactly one site. |
+| `MaintenanceCharge` ◆ `ChargeBreakdown`, `PaymentPlan`, `Payment` | **Composition** | These have no meaning outside their charge. Payments are recorded against one charge. |
+| `Allocation` → `PlotHolder`, `Plot` | **Association** | The allocation refers to, but does not own, the holder and the plot. Both exist before and after it. |
+| `MaintenanceCharge` → `Allocation` | **Association** | A charge is raised for an allocation (one per charge year). |
+| `AllotmentSite` — `SiteManager` (0..* to 0..1) | **Association** | Managers exist independently and can move between sites. |
+| `AllotmentSite` — `Announcement` (1 to 0..*) | **Association** | Announcements are stored separately and reference the site by ID, so they can be listed and filtered on their own. |
+| `Person` ◁ `PlotHolder`, `SiteManager` | **Inheritance** | They share identity and contact data and validation (DRY). They are true "is-a" relationships. |
+| `PlotHolder` ◁ `StandardMember`, `ConcessionaryMember` | **Inheritance + polymorphism** | Membership rules differ by type. Services call `max_active_plots()` and `rent_discount_rate()` without checking the type. |
+| `PaymentPlan` ◁ `OneOffPlan`, `InstalmentPlan` | **Inheritance (template method)** | The shared splitting algorithm is in the base class. Subclasses only supply `instalment_count()`. |
+| `GreenRootsFacade` ◇ services | **Aggregation** | Services are created in `main.py` and injected. The facade uses them but does not create them. |
+
+### 4.3 Encapsulation
+
+- Attributes are private (stored with a leading underscore) and exposed through **read-only `@property` getters**.
+- Changes go through methods that **validate** their input (e.g. `Plot.mark_occupied()` and `Person.update_contact()`). They raise `ValidationError` or a business-rule error instead of leaving an object in an invalid state.
+- Collections inside objects (e.g. a site's plots) are returned as **copies** (`list(...)`), so callers cannot change internal state by accident.
+
+---
+
+## 5. Design Principles Applied
+
+| Principle | Where it is applied |
+|---|---|
+| **S** – Single Responsibility | Each service handles one area (sites, holders, allocations, charges, payments, reports, announcements). `ChargeCalculator` only calculates. `ReceiptBuilder` only builds receipts. |
+| **O** – Open/Closed | A new membership type (e.g. "Senior") is a new `PlotHolder` subclass, and a new payment arrangement is a new `PaymentPlan` subclass. Existing classes do not change. |
+| **L** – Liskov Substitution | Any `PlotHolder` subclass works wherever a `PlotHolder` is expected. Each honours the contract (returns a valid limit and a discount between 0 and 1). |
+| **I** – Interface Segregation | Small focused abstractions (`PaymentPlan`, `BaseView`, `Observable`) instead of one large interface. |
+| **D** – Dependency Inversion | Services receive repositories, the ID generator and the calculator through their constructors. Tests can inject fresh in-memory objects. |
+| **DRY** | One generic `InMemoryRepository`. One `validators` module. One `ChargeRates` object holds all tariff values. |
+| **KISS / YAGNI** | No database, network, microservices or extra patterns. Every pattern below solves a concrete problem. |
+| **Separation of concerns** | Presentation, business rules and data access are in separate packages. |
+| **GRASP** | Information Expert (`Plot.is_available()`, `MaintenanceCharge.outstanding_pence()`), Creator (`AllotmentSite.add_plot()`), Controller (facade), Pure Fabrication (repositories, `IdGenerator`), Low Coupling / High Cohesion (layers) |
+
+---
+
+## 6. Design Patterns
+
+### 6.1 Patterns used
+
+| Pattern | Category | Classes | Problem it solves |
+|---|---|---|---|
+| **Facade** | Structural | `GreenRootsFacade` | The UI needs one simple entry point instead of knowing seven services. It reduces coupling between the presentation and business layers. |
+| **Factory** | Creational | `PlotHolderFactory` | Creating the correct member subclass from a membership type keeps creation logic in one place, not spread across the UI and services. |
+| **Observer** | Behavioural | `Observable`, `BaseView.update()` | Screens must refresh when data changes. The facade notifies subscribed views, so the views never poll. |
+| **Builder** | Creational | `ReceiptBuilder` | A receipt combines payment, charge and holder details. Building it step by step keeps the construction readable. |
+| **Template Method** | Behavioural | `PaymentPlan.instalment_amounts()` | The splitting algorithm (including the remainder rule BR-10) is written once. Subclasses vary only the count. |
+| **Strategy (via polymorphism)** | Behavioural | `PlotHolder` subclasses used by `ChargeCalculator` | Different membership categories are charged differently without `if/else` chains on the type. |
+
+### 6.2 Patterns considered and rejected
+
+| Pattern | Reason for rejecting |
+|---|---|
+| **Singleton** (for `ChargeRates`) | It would introduce hidden global state and make unit tests depend on each other. Injecting a plain `ChargeRates` object gives the same "single source of truth" and is testable. |
+| Abstract Factory | There are no families of related products to create. |
+| Prototype | Objects are cheap to construct. Copying adds risk of shared mutable state. |
+| Decorator (add-on charges) | Not needed for the current charge rules (YAGNI). It is noted as a future extension in case optional extras (e.g. a shed rental) are introduced. |
+| Composite | Sites and plots form a fixed two-level structure, not a recursive tree. |
+| MVVM / MVC as the main architecture | The layered architecture already separates concerns. A ViewModel layer adds complexity Tkinter does not need. |
+
+---
+
+## 7. Key Design Decisions
+
+| ID | Decision | Alternatives considered | Reason |
+|---|---|---|---|
+| DD-01 | Store money as **integer pence** | `float`; `decimal` (not in the allowed library list) | Avoids rounding errors such as 0.1 + 0.2 ≠ 0.3. Only uses allowed modules. |
+| DD-02 | **System-generated IDs** with prefixes (`S-0001` site, `P-0001` plot, `H-0001` holder, `M-0001` manager, `F-0001` facility, `AL-0001` allocation, `CH-0001` charge, `TXN-000001` payment, `RC-0001` receipt, `AN-0001` announcement) | User-typed IDs | Guarantees uniqueness (BR-11), avoids typing errors and makes each record type obvious |
+| DD-03 | `AllotmentSite` **owns its plots** (aggregate root). A plot is found through `SiteService.get_plot()`. | A separate plot repository | Matches the composition in the brief ("each site contains multiple plots"). Avoids keeping the same plot in two collections. |
+| DD-04 | Ending an allocation sets its status to **ENDED** rather than deleting it | Delete the record | Keeps the allocation and payment history for reports (FR-G3, FR-G4) |
+| DD-05 | An annual **charge is created when a plot is allocated** | Manual charge creation | Ensures every allocation is billed. Fewer steps for the administrator. |
+| DD-06 | **Custom exception hierarchy** (`GreenRootsError` and its subclasses) | Returning `(success, message)` tuples, as in the lab example | Errors cannot be silently ignored. The UI catches one base class and shows a friendly message (NFR-01, NFR-02). |
+| DD-07 | `abc` and `datetime` will be used for abstract classes and dates | `NotImplementedError` and a custom date class | Both appear in the module's own teaching material. **Awaiting tutor confirmation** (risk R3). The fallback is documented. |
+| DD-08 | Announcements reference the site by `site_id` | Store them inside `AllotmentSite` | They can be listed and filtered across all sites for reports without loading every site. |
+
+---
+
+## 8. Traceability: Requirements → Design
+
+| Brief req. | Functional req. | Main classes | Use cases (D1) |
+|---|---|---|---|
+| (a) Sites | FR-A1–A5 | `AllotmentSite`, `Facility`, `SiteManager`, `SiteService` | Manage Allotment Sites & Site Manager, Manage Shared Facilities |
+| (b) Plots | FR-B1–B4 | `Plot`, `PlotStatus`, `AllotmentSite`, `SiteService` | Manage Plots |
+| (c) Plot holders | FR-C1–C4 | `PlotHolder`, `StandardMember`, `ConcessionaryMember`, `PlotHolderFactory`, `PlotHolderService` | Manage Plot Holders |
+| (d) Allocation | FR-D1–D5 | `Allocation`, `AllocationService`, `AllocationStatus` | Allocate Plot, Modify or End Allocation, Validate Allocation Rules |
+| (e) Charges | FR-E1–E4 | `MaintenanceCharge`, `ChargeBreakdown`, `ChargeCalculator`, `ChargeRates`, `ChargeService` | Calculate Maintenance Charge |
+| (f) Payments | FR-F1–F5 | `Payment`, `PaymentPlan` (+ subclasses), `PaymentProcessor`, `Receipt`, `ReceiptBuilder`, `PaymentService` | Record Payment, Set Up Instalment Plan, Generate Receipt |
+| (g) Reporting | FR-G1–G6 | `ReportService`, `ReportsView` | View Occupancy, Balances, Payment History, Site Summary |
+| (h) Announcements | FR-H1–H3 | `Announcement`, `AnnouncementCategory`, `AnnouncementService` | Manage Announcements |
+| (i) Maintainability | FR-I1–I4 | Layers, `InMemoryRepository`, `IdGenerator`, `DataExporter`, `GreenRootsFacade` | Export / Import Data |
+
+---
+
+## 9. Data Protection by Design
+
+- **Data minimisation:** only the name, email, phone and address needed to manage a plot and contact the holder are stored.
+- **No persistence:** data lives in memory only (brief requirement). Nothing is written to disk unless the user exports it.
+- **Exports are excluded from Git** (`exports/` in `.gitignore`), so personal data is never committed.
+- **Test data is fictitious.** No real personal data is used in development or tests.
+
+---
+
+## 10. Implementation Order (next sprints)
+
+1. **Sprint 2:** `models` → `data_access` → `SiteService`, `PlotHolderService`, `AllocationService`, with unit tests written alongside the code.
+2. **Sprint 3:** `ChargeCalculator`, `ChargeService`, `PaymentPlan` classes, `PaymentService`, `ReceiptBuilder`.
+3. **Sprint 4:** `ReportService`, `AnnouncementService`, `GreenRootsFacade`, the Tkinter views and the Observer wiring.
+
+Any change to this design during implementation is recorded in the progress log and the design is updated (iterative refinement).
