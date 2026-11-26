@@ -95,6 +95,14 @@ class TestAllocationService(unittest.TestCase):
         self.assertEqual(self.service.list_allocations(active_only=True), [])
         self.assertEqual(len(self.service.list_allocations()), 1)
 
+    def test_end_date_cannot_be_in_the_future(self):
+        """CT-47 DEF-03 regression: a future end date is rejected and the plot stays occupied."""
+        allocation = self.service.allocate(self.standard.person_id, self.plots[0].plot_id)
+        with self.assertRaises(ValidationError):
+            self.service.end(allocation.allocation_id, FIXED_TODAY + timedelta(days=7))
+        self.assertTrue(allocation.is_active())
+        self.assertIs(self.plots[0].status, PlotStatus.OCCUPIED)
+
     def test_transfer_moves_to_available_plot_only(self):
         """CT-23 FR-D3: transfer frees the old plot and occupies the new one; an occupied target is rejected."""
         a = self.service.allocate(self.standard.person_id, self.plots[0].plot_id)

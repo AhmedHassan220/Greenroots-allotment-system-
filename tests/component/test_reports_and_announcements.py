@@ -39,6 +39,11 @@ class TestAnnouncementService(unittest.TestCase):
         self.assertEqual(self.service.list_all(), [new, elsewhere, old])
         self.assertEqual(self.service.list_all("event"), [elsewhere, old])
 
+    def test_description_keeps_paragraphs(self):
+        """CT-46 DEF-01 regression: announcement descriptions keep their line breaks."""
+        notice = self.service.publish(self.site.site_id, "Water off", "Line one.\nLine two.")
+        self.assertEqual(notice.description, "Line one.\nLine two.")
+
     def test_update_and_remove(self):
         """CT-40 Announcements can be edited and removed."""
         notice = self.service.publish(self.site.site_id, "Hedge", "Cutting next week", "Maintenance")
