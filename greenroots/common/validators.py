@@ -12,11 +12,18 @@ from greenroots.common.errors import ValidationError
 _EMAIL_ALLOWED = set("abcdefghijklmnopqrstuvwxyz0123456789.!#$%&'*+-/=?^_`{|}~@")
 
 
-def require_text(value, field: str, max_length: int = 100) -> str:
-    """Return ``value`` stripped of spaces; it must not be empty or too long."""
+def require_text(value, field: str, max_length: int = 100, multiline: bool = False) -> str:
+    """Return ``value`` stripped of spaces; it must not be empty or too long.
+
+    Single-line text has runs of spaces collapsed. With ``multiline=True`` the
+    line breaks are kept and only each line is tidied (fix for defect DEF-01).
+    """
     if value is None or not isinstance(value, str):
         raise ValidationError(f"{field} is required.")
-    cleaned = " ".join(value.split())
+    if multiline:
+        cleaned = "\n".join(" ".join(line.split()) for line in value.strip().splitlines())
+    else:
+        cleaned = " ".join(value.split())
     if not cleaned:
         raise ValidationError(f"{field} is required.")
     if len(cleaned) > max_length:
@@ -24,11 +31,11 @@ def require_text(value, field: str, max_length: int = 100) -> str:
     return cleaned
 
 
-def optional_text(value, field: str, max_length: int = 500) -> str:
+def optional_text(value, field: str, max_length: int = 500, multiline: bool = False) -> str:
     """Like ``require_text`` but an empty value is allowed and returned as ''."""
     if value is None or (isinstance(value, str) and not value.strip()):
         return ""
-    return require_text(value, field, max_length)
+    return require_text(value, field, max_length, multiline)
 
 
 def require_email(value) -> str:

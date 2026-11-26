@@ -27,6 +27,12 @@ class TestRequireText(unittest.TestCase):
         with self.assertRaises(ValidationError):
             require_text("x" * 101, "Name", 100)
 
+    def test_multiline_text_keeps_line_breaks(self):
+        """UT-69 DEF-01 regression: long text keeps its line breaks but trims each line."""
+        text = "Water off on Saturday.  \n\n  Use the tap by the gate.  "
+        self.assertEqual(require_text(text, "Description", 1000, multiline=True),
+                         "Water off on Saturday.\n\nUse the tap by the gate.")
+
     def test_optional_text_allows_empty(self):
         """UT-04 Optional text returns '' for empty input."""
         self.assertEqual(optional_text("  ", "Description"), "")
@@ -117,6 +123,12 @@ class TestMoney(unittest.TestCase):
     def test_pounds_to_pence_rejects_bad_input(self):
         """UT-16 Negative, non-numeric or over-precise amounts are rejected."""
         for bad in ("-1", "abc", "1.234", "1.2.3", None, True):
+            with self.subTest(value=bad), self.assertRaises(ValidationError):
+                pounds_to_pence(bad)
+
+    def test_empty_amount_is_rejected(self):
+        """UT-68 DEF-02 regression: an empty amount must not be read as £0."""
+        for bad in ("", "   ", ".", "£"):
             with self.subTest(value=bad), self.assertRaises(ValidationError):
                 pounds_to_pence(bad)
 

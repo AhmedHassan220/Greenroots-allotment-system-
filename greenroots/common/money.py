@@ -33,7 +33,9 @@ def pounds_to_pence(value) -> int:
     """
     if isinstance(value, bool) or value is None:
         raise ValidationError("Amount must be a number of pounds, e.g. 12.50.")
-    text = str(value).strip().replace("£", "").replace(",", "")
+    text = str(value).strip().replace("£", "").replace(",", "").strip()
+    if text in ("", "."):
+        raise ValidationError("Amount is required, e.g. 12.50.")  # fix for defect DEF-02
     if text.startswith("-"):
         raise ValidationError("Amount must not be negative.")
     whole, _, fraction = text.partition(".")
