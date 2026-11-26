@@ -4,7 +4,7 @@ An object-oriented Python application for **GreenRoots Community Association**. 
 
 > **Module:** CPS7002 Software Design and Development – Assessment 2
 > **Author:** Ahmed Hassan
-> **Status:** 🟡 Sprint 1 – Design complete (UML diagrams and design document). Implementation starts in Sprint 2.
+> **Status:** 🟡 Sprints 2–3 complete. The backend is fully implemented and tested (124 automated tests passing). Next: the Tkinter GUI (Sprint 4).
 
 ---
 
@@ -38,10 +38,13 @@ All data is stored as objects in **in-memory Python collections** (no database),
 greenroots-allotment-system/
 ├── main.py                    # application entry point
 ├── greenroots/
+│   ├── app_factory.py         # composition root: wires repositories -> services -> facade
+│   ├── demo_data.py           # fictitious demonstration data
+│   ├── common/                # errors, validators, money helpers (used by every layer)
 │   ├── models/                # domain classes
-│   ├── data_access/           # in-memory repositories
-│   ├── business/              # services, facade, factories, rules
-│   └── presentation/          # Tkinter user interface
+│   ├── data_access/           # in-memory repositories and ID generator
+│   ├── business/              # services, facade, factory, builder, observer, charge rules
+│   └── presentation/          # Tkinter user interface (Sprint 4)
 ├── tests/
 │   ├── unit/                  # class-level tests
 │   ├── component/             # service + repository tests
@@ -49,7 +52,9 @@ greenroots-allotment-system/
 └── docs/
     ├── requirements/          # requirements analysis
     ├── planning/              # project plan, risk register, progress log
-    ├── diagrams/              # UML diagrams (draw.io)
+    ├── design/                # design document
+    ├── diagrams/              # UML diagrams (draw.io + PNG)
+    ├── testing/               # test report, defect log, test catalogue
     └── report/                # assessment report
 ```
 
@@ -64,14 +69,16 @@ greenroots-allotment-system/
 ```bash
 python main.py
 ```
+Until the GUI is added in Sprint 4, `main.py` runs a **console demonstration**. It loads fictitious demo data and prints system and site summaries and outstanding balances. It also shows a rejected double allocation and a receipt.
 
 ## Running the Tests
 
 ```bash
-python -m unittest discover -s tests -v
+python -m unittest discover -s tests -t . -v
 # or
 pytest -v
 ```
+Results, the defect log and the full test catalogue are in [`docs/testing/test_report.md`](docs/testing/test_report.md).
 
 ## Development Process
 
@@ -89,6 +96,7 @@ pytest -v
 | Risk register | [`docs/planning/risk_register.md`](docs/planning/risk_register.md) |
 | Progress log | [`docs/planning/progress_log.md`](docs/planning/progress_log.md) |
 | Design document | [`docs/design/design_document.md`](docs/design/design_document.md) |
+| Test report | [`docs/testing/test_report.md`](docs/testing/test_report.md) |
 | UML diagrams (draw.io + PNG) | [`docs/diagrams/`](docs/diagrams/README.md) |
 
 ## Design Overview

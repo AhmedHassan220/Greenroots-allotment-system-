@@ -3,8 +3,8 @@
 | Item | Detail |
 |---|---|
 | Module | CPS7002 Software Design and Development – Assessment 2 |
-| Version | 1.0 (Sprint 1 – Design) |
-| Date | 24 November 2026 |
+| Version | 1.1 (Sprint 2–3 – refinements made during implementation) |
+| Date | 24 November 2026 (v1.0), 25 November 2026 (v1.1) |
 | Inputs | [Requirements analysis](../requirements/requirements_analysis.md), [Project plan](../planning/project_plan.md) |
 | Diagrams | [docs/diagrams](../diagrams/README.md) |
 
@@ -180,3 +180,29 @@ The system uses a **layered (3-tier) architecture**, as covered in the module's 
 3. **Sprint 4:** `ReportService`, `AnnouncementService`, `GreenRootsFacade`, the Tkinter views and the Observer wiring.
 
 Any change to this design during implementation is recorded in the progress log and the design is updated (iterative refinement).
+
+---
+
+## 11. Design Refinements During Implementation (Sprint 2–3)
+
+The class diagrams were updated to **v1.1** to match the code. These changes came from building and testing the design:
+
+| ID | Refinement | Reason |
+|---|---|---|
+| R-01 | `errors` and `validators` moved from the business layer to a new **`greenroots/common`** package, together with a `money` module | Domain models also validate their input. Importing from `business` would have created a circular dependency (models → business → models). `common` depends on nothing, so every layer can use it. |
+| R-02 | **`app_factory.build_application()`** added as the composition root | `main.py`, the tests and the future GUI all need the same wiring. One function avoids repeating it (DRY) and lets tests inject a fixed clock and a simulated processor. |
+| R-03 | Services receive a **`today_provider`** function instead of calling `date.today()` directly | Date rules (BR-05, BR-13, payment dates) became testable on any day (Dependency Inversion). |
+| R-04 | `MaintenanceCharge.check_payment_amount()` added; a payment must equal the plan's next amount due | It makes the "one-off vs instalments" arrangement meaningful (BR-09 clarified). The check runs **before** the simulated processor is called, so a rejected payment never uses a transaction reference. |
+| R-05 | `round_half_up()` used for pence instead of `round()` | Python's `round()` uses banker's rounding (2.5 → 2), which is unexpected on a bill. |
+| R-06 | `GreenRootsFacade.allocate_plot()` undoes the allocation if the charge cannot be created | Atomicity: the system is never left with an allocation that has no charge (tested by AT-07). |
+| R-07 | The facade coordinates cross-service rules: BR-08 (holder removal), deleting an allocation with its unpaid charge, and the cascade of announcements when a site is removed | GRASP Controller: these rules need information from several services, so no single service is the expert. |
+| R-08 | `PaymentProcessor` simulates declines with an injectable `random.Random` and `decline_rate` (default 0). Cash and cheques are always accepted. | FR-F3 requires simulated processing. An injectable random source keeps tests deterministic. |
+| R-09 | `require_text(..., multiline=True)` for descriptions | Fix for defect DEF-01 (see the [test report](../testing/test_report.md)). |
+
+### Additional design decisions
+
+| ID | Decision | Reason |
+|---|---|---|
+| DD-09 | Rules are enforced in **both** the model and the service (e.g. `Plot.mark_occupied()` and `AllocationService.allocate()` both block occupied plots) | Defence in depth: the mutation check showed the model still protects the rule if a service check is removed. |
+| DD-10 | Ended allocations remain the holder's responsibility for unpaid charges; a holder with debt cannot be removed (BR-08) | Debts must not disappear with records. |
+| DD-11 | Limitation accepted: a transferred allocation keeps its original charge (it is not recalculated for the new plot size) | KISS for this release. It is recorded as a future improvement for the evaluation. |
