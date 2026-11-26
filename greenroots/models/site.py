@@ -73,7 +73,7 @@ class Facility:
     def __init__(self, facility_id: str, name: str, description: str = "") -> None:
         self._facility_id = require_text(facility_id, "Facility ID", 20)
         self._name = require_text(name, "Facility name")
-        self._description = optional_text(description, "Facility description")
+        self._description = optional_text(description, "Facility description", multiline=True)
 
     @property
     def facility_id(self) -> str:
@@ -89,7 +89,8 @@ class Facility:
 
     def update(self, name: str | None = None, description: str | None = None) -> None:
         new_name = require_text(name, "Facility name") if name is not None else self._name
-        new_description = optional_text(description, "Facility description") if description is not None else self._description
+        new_description = (optional_text(description, "Facility description", multiline=True)
+                           if description is not None else self._description)
         self._name, self._description = new_name, new_description
 
     def __str__(self) -> str:
@@ -104,7 +105,7 @@ class AllotmentSite:
         self._site_id = require_text(site_id, "Site ID", 20)
         self._name = require_text(name, "Site name")
         self._location = require_text(location, "Site location", 200)
-        self._description = optional_text(description, "Site description")
+        self._description = optional_text(description, "Site description", multiline=True)
         self._manager: SiteManager | None = None
         self._plots: dict[str, Plot] = {}
         self._facilities: dict[str, Facility] = {}
@@ -135,7 +136,8 @@ class AllotmentSite:
         new_name = require_text(name, "Site name") if name is not None else self._name
         new_location = (require_text(location, "Site location", 200)
                         if location is not None else self._location)
-        new_description = optional_text(description, "Site description") if description is not None else self._description
+        new_description = (optional_text(description, "Site description", multiline=True)
+                           if description is not None else self._description)
         self._name, self._location, self._description = new_name, new_location, new_description
 
     def assign_manager(self, manager: SiteManager | None) -> None:

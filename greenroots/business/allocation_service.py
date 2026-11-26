@@ -92,7 +92,10 @@ class AllocationService:
     def end(self, allocation_id: str, end_date=None) -> Allocation:
         """End an allocation; the record is kept and the plot becomes available (DD-04)."""
         allocation = self.get(allocation_id)
-        allocation.end(require_date(end_date, "End date") if end_date is not None else self._today())
+        end = require_date(end_date, "End date") if end_date is not None else self._today()
+        if end > self._today():  # fix for defect DEF-03: a future end must not free the plot now
+            raise ValidationError("End date cannot be in the future.")
+        allocation.end(end)
         allocation.plot.mark_available()
         return allocation
 

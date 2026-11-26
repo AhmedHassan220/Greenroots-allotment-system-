@@ -17,7 +17,7 @@ class Announcement:
         self._announcement_id = require_text(announcement_id, "Announcement ID", 20)
         self._site_id = require_text(site_id, "Site ID", 20)
         self._title = require_text(title, "Title", 100)
-        self._description = require_text(description, "Description", 1000)
+        self._description = require_text(description, "Description", 1000, multiline=True)
         self._category = category
         self._publication_date = require_date(publication_date, "Publication date")
 
@@ -50,7 +50,8 @@ class Announcement:
         if category is not None and not isinstance(category, AnnouncementCategory):
             raise ValidationError("Announcement category is not recognised.")
         new_title = require_text(title, "Title", 100) if title is not None else self._title
-        new_description = require_text(description, "Description", 1000) if description is not None else self._description
+        new_description = (require_text(description, "Description", 1000, multiline=True)
+                           if description is not None else self._description)
         new_date = (require_date(publication_date, "Publication date")
                     if publication_date is not None else self._publication_date)
         self._title, self._description = new_title, new_description
