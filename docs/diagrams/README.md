@@ -1,4 +1,6 @@
-# UML Diagrams (Sprint 1 – Design)
+# UML Diagrams
+
+Versions: v1.0 (Sprint 1, 24 Nov) is the original design. v1.1 (Sprint 2–3, 25 Nov) updates both class diagrams to match the implemented code, including the new `common` package (see design document §11).
 
 Every diagram has an editable **draw.io source** (`.drawio`, which you can open at [app.diagrams.net](https://app.diagrams.net) or in draw.io Desktop) and a **PNG export** for the report.
 

@@ -1,17 +1,20 @@
 <mxfile host="app.diagrams.net" agent="GreenRoots design" version="24.7.17">
   <diagram id="Architecture_Class_Diagram" name="Architecture Class Diagram">
-    <mxGraphModel dx="1400" dy="900" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="2060" pageHeight="1440" math="0" shadow="0">
+    <mxGraphModel dx="1400" dy="900" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="2060" pageHeight="1720" math="0" shadow="0">
       <root>
         <mxCell id="0" />
         <mxCell id="1" parent="0" />
-        <mxCell id="c2" value="Presentation layer  (greenroots/presentation – Tkinter)" style="shape=umlFrame;whiteSpace=wrap;html=1;pointerEvents=0;width=430;height=28;fontStyle=1;fontSize=13;swimlaneFillColor=#d5e8d455;fillColor=#d5e8d4;strokeColor=#82b366;align=left;spacingLeft=6;verticalAlign=top;" vertex="1" parent="1">
+        <mxCell id="c2" value="Presentation layer  (greenroots/presentation – Tkinter, Sprint 4)" style="shape=umlFrame;whiteSpace=wrap;html=1;pointerEvents=0;width=500;height=28;fontStyle=1;fontSize=13;swimlaneFillColor=#d5e8d455;fillColor=#d5e8d4;strokeColor=#82b366;align=left;spacingLeft=6;verticalAlign=top;" vertex="1" parent="1">
           <mxGeometry x="20.0" y="50.0" width="2020.0" height="290.0" as="geometry" />
         </mxCell>
         <mxCell id="c20" value="Business logic layer  (greenroots/business)" style="shape=umlFrame;whiteSpace=wrap;html=1;pointerEvents=0;width=360;height=28;fontStyle=1;fontSize=13;swimlaneFillColor=#dae8fc55;fillColor=#dae8fc;strokeColor=#6c8ebf;align=left;spacingLeft=6;verticalAlign=top;" vertex="1" parent="1">
           <mxGeometry x="20.0" y="370.0" width="2020.0" height="760.0" as="geometry" />
         </mxCell>
         <mxCell id="c52" value="Data access layer  (greenroots/data_access – in-memory, no database)" style="shape=umlFrame;whiteSpace=wrap;html=1;pointerEvents=0;width=500;height=28;fontStyle=1;fontSize=13;swimlaneFillColor=#ffe6cc55;fillColor=#ffe6cc;strokeColor=#d79b00;align=left;spacingLeft=6;verticalAlign=top;" vertex="1" parent="1">
-          <mxGeometry x="20.0" y="1170.0" width="2020.0" height="240.0" as="geometry" />
+          <mxGeometry x="20.0" y="1160.0" width="2020.0" height="250.0" as="geometry" />
+        </mxCell>
+        <mxCell id="c60" value="Cross-cutting helpers  (greenroots/common – used by every layer, depends on nothing)" style="shape=umlFrame;whiteSpace=wrap;html=1;pointerEvents=0;width=620;height=28;fontStyle=1;fontSize=13;swimlaneFillColor=#f5f5f555;fillColor=#f5f5f5;strokeColor=#666666;align=left;spacingLeft=6;verticalAlign=top;" vertex="1" parent="1">
+          <mxGeometry x="20.0" y="1440.0" width="2020.0" height="260.0" as="geometry" />
         </mxCell>
         <mxCell id="c3" value="&lt;p style=&quot;margin:0px;margin-top:4px;text-align:center;&quot;&gt;&lt;b&gt;MainWindow&lt;/b&gt;&lt;/p&gt;&lt;hr size=&quot;1&quot; style=&quot;border-style:solid;&quot;/&gt;&lt;p style=&quot;margin:0px;margin-left:6px;&quot;&gt;- root: tk.Tk&lt;br/&gt;- facade: GreenRootsFacade&lt;br/&gt;- views: dict[str, BaseView]&lt;/p&gt;&lt;hr size=&quot;1&quot; style=&quot;border-style:solid;&quot;/&gt;&lt;p style=&quot;margin:0px;margin-left:6px;&quot;&gt;+ run(): None&lt;br/&gt;+ show_view(name): None&lt;/p&gt;" style="verticalAlign=top;align=left;overflow=fill;html=1;whiteSpace=wrap;fontSize=12;fillColor=#d5e8d4;strokeColor=#82b366;" vertex="1" parent="1">
           <mxGeometry x="50.0" y="100.0" width="180.0" height="124.0" as="geometry" />
@@ -40,71 +43,77 @@
         <mxCell id="c21" value="&lt;p style=&quot;margin:0px;margin-top:4px;text-align:center;&quot;&gt;&lt;i&gt;&amp;laquo;observer subject&amp;raquo;&lt;/i&gt;&lt;br/&gt;&lt;b&gt;Observable&lt;/b&gt;&lt;/p&gt;&lt;hr size=&quot;1&quot; style=&quot;border-style:solid;&quot;/&gt;&lt;p style=&quot;margin:0px;margin-left:6px;&quot;&gt;- observers: list&lt;/p&gt;&lt;hr size=&quot;1&quot; style=&quot;border-style:solid;&quot;/&gt;&lt;p style=&quot;margin:0px;margin-left:6px;&quot;&gt;+ subscribe(observer): None&lt;br/&gt;+ unsubscribe(observer): None&lt;br/&gt;+ notify(event: str): None&lt;/p&gt;" style="verticalAlign=top;align=left;overflow=fill;html=1;whiteSpace=wrap;fontSize=12;fillColor=#e1d5e7;strokeColor=#9673a6;" vertex="1" parent="1">
           <mxGeometry x="60.0" y="420.0" width="190.0" height="124.0" as="geometry" />
         </mxCell>
-        <mxCell id="c22" value="&lt;p style=&quot;margin:0px;margin-top:4px;text-align:center;&quot;&gt;&lt;i&gt;&amp;laquo;facade&amp;raquo;&lt;/i&gt;&lt;br/&gt;&lt;b&gt;GreenRootsFacade&lt;/b&gt;&lt;/p&gt;&lt;hr size=&quot;1&quot; style=&quot;border-style:solid;&quot;/&gt;&lt;p style=&quot;margin:0px;margin-left:6px;&quot;&gt;- sites: SiteService&lt;br/&gt;- holders: PlotHolderService&lt;br/&gt;- allocations: AllocationService&lt;br/&gt;- charges: ChargeService&lt;br/&gt;- payments: PaymentService&lt;br/&gt;- reports: ReportService&lt;br/&gt;- announcements: AnnouncementService&lt;/p&gt;&lt;hr size=&quot;1&quot; style=&quot;border-style:solid;&quot;/&gt;&lt;p style=&quot;margin:0px;margin-left:6px;&quot;&gt;+ add_site(...): AllotmentSite&lt;br/&gt;+ add_plot(...): Plot&lt;br/&gt;+ register_plot_holder(...): PlotHolder&lt;br/&gt;+ allocate_plot(holder_id, plot_id, start_date)&lt;br/&gt;+ end_allocation(allocation_id, end_date)&lt;br/&gt;+ record_payment(charge_id, amount, method): Receipt&lt;br/&gt;+ site_summary(site_id): dict&lt;br/&gt;+ publish_announcement(...): Announcement&lt;br/&gt;+ export_data(path, fmt): None&lt;/p&gt;" style="verticalAlign=top;align=left;overflow=fill;html=1;whiteSpace=wrap;fontSize=12;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="1">
-          <mxGeometry x="60.0" y="600.0" width="320.0" height="304.0" as="geometry" />
+        <mxCell id="c22" value="&lt;p style=&quot;margin:0px;margin-top:4px;text-align:center;&quot;&gt;&lt;i&gt;&amp;laquo;facade&amp;raquo;&lt;/i&gt;&lt;br/&gt;&lt;b&gt;GreenRootsFacade&lt;/b&gt;&lt;/p&gt;&lt;hr size=&quot;1&quot; style=&quot;border-style:solid;&quot;/&gt;&lt;p style=&quot;margin:0px;margin-left:6px;&quot;&gt;- sites: SiteService&lt;br/&gt;- holders: PlotHolderService&lt;br/&gt;- allocations: AllocationService&lt;br/&gt;- charges: ChargeService&lt;br/&gt;- payments: PaymentService&lt;br/&gt;- reports: ReportService&lt;br/&gt;- announcements: AnnouncementService&lt;/p&gt;&lt;hr size=&quot;1&quot; style=&quot;border-style:solid;&quot;/&gt;&lt;p style=&quot;margin:0px;margin-left:6px;&quot;&gt;+ add_site(...) / add_plot(...) / add_facility(...)&lt;br/&gt;+ register_plot_holder(...): PlotHolder&lt;br/&gt;+ remove_plot_holder(holder_id)  {BR-08}&lt;br/&gt;+ allocate_plot(holder_id, plot_id, start_date)&lt;br/&gt;+ end_allocation(allocation_id, end_date)&lt;br/&gt;+ delete_allocation(allocation_id)&lt;br/&gt;+ set_payment_plan(charge_id, instalments)&lt;br/&gt;+ record_payment(charge_id, method, ...): Receipt&lt;br/&gt;+ system_overview() / site_summary(site_id)&lt;br/&gt;+ publish_announcement(...): Announcement&lt;br/&gt;+ remove_site(site_id)  {BR-06, cascade}&lt;/p&gt;" style="verticalAlign=top;align=left;overflow=fill;html=1;whiteSpace=wrap;fontSize=12;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="1">
+          <mxGeometry x="60.0" y="600.0" width="290.0" height="334.0" as="geometry" />
         </mxCell>
-        <mxCell id="c24" value="&lt;p style=&quot;margin:0px;margin-top:4px;text-align:center;&quot;&gt;&lt;b&gt;SiteService&lt;/b&gt;&lt;/p&gt;&lt;hr size=&quot;1&quot; style=&quot;border-style:solid;&quot;/&gt;&lt;p style=&quot;margin:0px;margin-left:6px;&quot;&gt;&lt;/p&gt;&lt;hr size=&quot;1&quot; style=&quot;border-style:solid;&quot;/&gt;&lt;p style=&quot;margin:0px;margin-left:6px;&quot;&gt;+ add_site(name, location, description): AllotmentSite&lt;br/&gt;+ update_site(site_id, ...): None&lt;br/&gt;+ remove_site(site_id): None&lt;br/&gt;+ add_plot(site_id, size_m2, location): Plot&lt;br/&gt;+ get_plot(plot_id): Plot&lt;br/&gt;+ assign_manager(site_id, manager_id): None&lt;/p&gt;" style="verticalAlign=top;align=left;overflow=fill;html=1;whiteSpace=wrap;fontSize=12;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="1">
-          <mxGeometry x="470.0" y="420.0" width="340.0" height="138.0" as="geometry" />
+        <mxCell id="c24" value="&lt;p style=&quot;margin:0px;margin-top:4px;text-align:center;&quot;&gt;&lt;b&gt;SiteService&lt;/b&gt;&lt;/p&gt;&lt;hr size=&quot;1&quot; style=&quot;border-style:solid;&quot;/&gt;&lt;p style=&quot;margin:0px;margin-left:6px;&quot;&gt;&lt;/p&gt;&lt;hr size=&quot;1&quot; style=&quot;border-style:solid;&quot;/&gt;&lt;p style=&quot;margin:0px;margin-left:6px;&quot;&gt;+ add_manager(full_name, email, phone): SiteManager&lt;br/&gt;+ remove_manager(manager_id)&lt;br/&gt;+ add_site(name, location, description, manager_id)&lt;br/&gt;+ update_site(site_id, ...)&lt;br/&gt;+ assign_manager(site_id, manager_id)&lt;br/&gt;+ remove_site(site_id)  {BR-06}&lt;br/&gt;+ add_plot(site_id, size_m2, location): Plot&lt;br/&gt;+ get_plot(plot_id): Plot&lt;br/&gt;+ list_plots(site_id, status): list[Plot]&lt;br/&gt;+ set_plot_available(plot_id, available)&lt;br/&gt;+ remove_plot(plot_id)  {BR-07}&lt;br/&gt;+ add_facility(site_id, name, description)&lt;/p&gt;" style="verticalAlign=top;align=left;overflow=fill;html=1;whiteSpace=wrap;fontSize=12;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="1">
+          <mxGeometry x="470.0" y="420.0" width="350.0" height="228.0" as="geometry" />
         </mxCell>
-        <mxCell id="c25" value="&lt;p style=&quot;margin:0px;margin-top:4px;text-align:center;&quot;&gt;&lt;b&gt;AllocationService&lt;/b&gt;&lt;/p&gt;&lt;hr size=&quot;1&quot; style=&quot;border-style:solid;&quot;/&gt;&lt;p style=&quot;margin:0px;margin-left:6px;&quot;&gt;&lt;/p&gt;&lt;hr size=&quot;1&quot; style=&quot;border-style:solid;&quot;/&gt;&lt;p style=&quot;margin:0px;margin-left:6px;&quot;&gt;+ allocate(holder_id, plot_id, start_date): Allocation&lt;br/&gt;+ modify(allocation_id, ...): None&lt;br/&gt;+ end(allocation_id, end_date): None&lt;br/&gt;+ active_for_holder(holder): list[Allocation]&lt;/p&gt;" style="verticalAlign=top;align=left;overflow=fill;html=1;whiteSpace=wrap;fontSize=12;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="1">
-          <mxGeometry x="840.0" y="420.0" width="340.0" height="108.0" as="geometry" />
+        <mxCell id="c25" value="&lt;p style=&quot;margin:0px;margin-top:4px;text-align:center;&quot;&gt;&lt;b&gt;AllocationService&lt;/b&gt;&lt;/p&gt;&lt;hr size=&quot;1&quot; style=&quot;border-style:solid;&quot;/&gt;&lt;p style=&quot;margin:0px;margin-left:6px;&quot;&gt;- MAX_DAYS_IN_FUTURE = 30&lt;/p&gt;&lt;hr size=&quot;1&quot; style=&quot;border-style:solid;&quot;/&gt;&lt;p style=&quot;margin:0px;margin-left:6px;&quot;&gt;+ allocate(holder_id, plot_id, start_date)  {BR-01..05}&lt;br/&gt;+ change_start_date(allocation_id, new_date)&lt;br/&gt;+ transfer(allocation_id, new_plot_id)&lt;br/&gt;+ end(allocation_id, end_date)&lt;br/&gt;+ delete(allocation_id)&lt;br/&gt;+ active_for_holder(holder): list[Allocation]&lt;br/&gt;+ active_for_plot(plot_id)&lt;/p&gt;" style="verticalAlign=top;align=left;overflow=fill;html=1;whiteSpace=wrap;fontSize=12;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="1">
+          <mxGeometry x="850.0" y="420.0" width="350.0" height="170.0" as="geometry" />
         </mxCell>
-        <mxCell id="c26" value="&lt;p style=&quot;margin:0px;margin-top:4px;text-align:center;&quot;&gt;&lt;b&gt;AnnouncementService&lt;/b&gt;&lt;/p&gt;&lt;hr size=&quot;1&quot; style=&quot;border-style:solid;&quot;/&gt;&lt;p style=&quot;margin:0px;margin-left:6px;&quot;&gt;&lt;/p&gt;&lt;hr size=&quot;1&quot; style=&quot;border-style:solid;&quot;/&gt;&lt;p style=&quot;margin:0px;margin-left:6px;&quot;&gt;+ publish(site_id, title, ...): Announcement&lt;br/&gt;+ update(announcement_id, ...): None&lt;br/&gt;+ remove(announcement_id): None&lt;br/&gt;+ for_site(site_id): list[Announcement]&lt;/p&gt;" style="verticalAlign=top;align=left;overflow=fill;html=1;whiteSpace=wrap;fontSize=12;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="1">
-          <mxGeometry x="1210.0" y="420.0" width="340.0" height="108.0" as="geometry" />
+        <mxCell id="c26" value="&lt;p style=&quot;margin:0px;margin-top:4px;text-align:center;&quot;&gt;&lt;b&gt;AnnouncementService&lt;/b&gt;&lt;/p&gt;&lt;hr size=&quot;1&quot; style=&quot;border-style:solid;&quot;/&gt;&lt;p style=&quot;margin:0px;margin-left:6px;&quot;&gt;&lt;/p&gt;&lt;hr size=&quot;1&quot; style=&quot;border-style:solid;&quot;/&gt;&lt;p style=&quot;margin:0px;margin-left:6px;&quot;&gt;+ publish(site_id, title, description, category, date)&lt;br/&gt;+ update(announcement_id, ...)&lt;br/&gt;+ remove(announcement_id)&lt;br/&gt;+ for_site(site_id): list[Announcement]&lt;br/&gt;+ list_all(category): list[Announcement]&lt;br/&gt;+ remove_for_site(site_id): int&lt;/p&gt;" style="verticalAlign=top;align=left;overflow=fill;html=1;whiteSpace=wrap;fontSize=12;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="1">
+          <mxGeometry x="1230.0" y="420.0" width="350.0" height="138.0" as="geometry" />
         </mxCell>
-        <mxCell id="c27" value="&lt;p style=&quot;margin:0px;margin-top:4px;text-align:center;&quot;&gt;&lt;b&gt;PlotHolderService&lt;/b&gt;&lt;/p&gt;&lt;hr size=&quot;1&quot; style=&quot;border-style:solid;&quot;/&gt;&lt;p style=&quot;margin:0px;margin-left:6px;&quot;&gt;&lt;/p&gt;&lt;hr size=&quot;1&quot; style=&quot;border-style:solid;&quot;/&gt;&lt;p style=&quot;margin:0px;margin-left:6px;&quot;&gt;+ register(membership_type, ...): PlotHolder&lt;br/&gt;+ update_holder(holder_id, ...): None&lt;br/&gt;+ remove_holder(holder_id): None&lt;br/&gt;+ get(holder_id): PlotHolder&lt;/p&gt;" style="verticalAlign=top;align=left;overflow=fill;html=1;whiteSpace=wrap;fontSize=12;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="1">
-          <mxGeometry x="1580.0" y="420.0" width="340.0" height="108.0" as="geometry" />
+        <mxCell id="c27" value="&lt;p style=&quot;margin:0px;margin-top:4px;text-align:center;&quot;&gt;&lt;b&gt;PlotHolderService&lt;/b&gt;&lt;/p&gt;&lt;hr size=&quot;1&quot; style=&quot;border-style:solid;&quot;/&gt;&lt;p style=&quot;margin:0px;margin-left:6px;&quot;&gt;&lt;/p&gt;&lt;hr size=&quot;1&quot; style=&quot;border-style:solid;&quot;/&gt;&lt;p style=&quot;margin:0px;margin-left:6px;&quot;&gt;+ register(membership_type, ...): PlotHolder&lt;br/&gt;+ get(holder_id): PlotHolder&lt;br/&gt;+ list_holders(membership_type)&lt;br/&gt;+ search(text): list[PlotHolder]&lt;br/&gt;+ update(holder_id, ...)&lt;br/&gt;+ remove(holder_id)&lt;/p&gt;" style="verticalAlign=top;align=left;overflow=fill;html=1;whiteSpace=wrap;fontSize=12;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="1">
+          <mxGeometry x="1610.0" y="420.0" width="350.0" height="138.0" as="geometry" />
         </mxCell>
-        <mxCell id="c28" value="&lt;p style=&quot;margin:0px;margin-top:4px;text-align:center;&quot;&gt;&lt;b&gt;ReportService&lt;/b&gt;&lt;/p&gt;&lt;hr size=&quot;1&quot; style=&quot;border-style:solid;&quot;/&gt;&lt;p style=&quot;margin:0px;margin-left:6px;&quot;&gt;&lt;/p&gt;&lt;hr size=&quot;1&quot; style=&quot;border-style:solid;&quot;/&gt;&lt;p style=&quot;margin:0px;margin-left:6px;&quot;&gt;+ occupancy(site_id): dict&lt;br/&gt;+ outstanding_balances(): list&lt;br/&gt;+ payment_history(holder_id): list&lt;br/&gt;+ site_summary(site_id): dict&lt;/p&gt;" style="verticalAlign=top;align=left;overflow=fill;html=1;whiteSpace=wrap;fontSize=12;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="1">
-          <mxGeometry x="470.0" y="640.0" width="340.0" height="108.0" as="geometry" />
+        <mxCell id="c28" value="&lt;p style=&quot;margin:0px;margin-top:4px;text-align:center;&quot;&gt;&lt;i&gt;&amp;laquo;read-only queries&amp;raquo;&lt;/i&gt;&lt;br/&gt;&lt;b&gt;ReportService&lt;/b&gt;&lt;/p&gt;&lt;hr size=&quot;1&quot; style=&quot;border-style:solid;&quot;/&gt;&lt;p style=&quot;margin:0px;margin-left:6px;&quot;&gt;&lt;/p&gt;&lt;hr size=&quot;1&quot; style=&quot;border-style:solid;&quot;/&gt;&lt;p style=&quot;margin:0px;margin-left:6px;&quot;&gt;+ system_overview(): dict&lt;br/&gt;+ occupancy(site_id): list[dict]&lt;br/&gt;+ plot_holder_details(holder_id): dict&lt;br/&gt;+ charges_report(site_id): list[dict]&lt;br/&gt;+ outstanding_balances(): list[dict]&lt;br/&gt;+ payment_history(holder_id): list[dict]&lt;br/&gt;+ site_summary(site_id): dict&lt;/p&gt;" style="verticalAlign=top;align=left;overflow=fill;html=1;whiteSpace=wrap;fontSize=12;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="1">
+          <mxGeometry x="470.0" y="700.0" width="350.0" height="168.0" as="geometry" />
         </mxCell>
-        <mxCell id="c29" value="&lt;p style=&quot;margin:0px;margin-top:4px;text-align:center;&quot;&gt;&lt;b&gt;ChargeService&lt;/b&gt;&lt;/p&gt;&lt;hr size=&quot;1&quot; style=&quot;border-style:solid;&quot;/&gt;&lt;p style=&quot;margin:0px;margin-left:6px;&quot;&gt;&lt;/p&gt;&lt;hr size=&quot;1&quot; style=&quot;border-style:solid;&quot;/&gt;&lt;p style=&quot;margin:0px;margin-left:6px;&quot;&gt;+ create_charge(allocation): MaintenanceCharge&lt;br/&gt;+ charges_for_holder(holder_id): list&lt;br/&gt;+ outstanding_total(): int&lt;/p&gt;" style="verticalAlign=top;align=left;overflow=fill;html=1;whiteSpace=wrap;fontSize=12;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="1">
-          <mxGeometry x="840.0" y="640.0" width="340.0" height="92.0" as="geometry" />
+        <mxCell id="c29" value="&lt;p style=&quot;margin:0px;margin-top:4px;text-align:center;&quot;&gt;&lt;b&gt;ChargeService&lt;/b&gt;&lt;/p&gt;&lt;hr size=&quot;1&quot; style=&quot;border-style:solid;&quot;/&gt;&lt;p style=&quot;margin:0px;margin-left:6px;&quot;&gt;&lt;/p&gt;&lt;hr size=&quot;1&quot; style=&quot;border-style:solid;&quot;/&gt;&lt;p style=&quot;margin:0px;margin-left:6px;&quot;&gt;+ create_charge(allocation, charge_year)&lt;br/&gt;+ charges_for_holder(holder_id)&lt;br/&gt;+ charges_for_site(site_id)&lt;br/&gt;+ outstanding_for_holder(holder_id): int&lt;br/&gt;+ outstanding_total(): int&lt;br/&gt;+ remove(charge_id)&lt;/p&gt;" style="verticalAlign=top;align=left;overflow=fill;html=1;whiteSpace=wrap;fontSize=12;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="1">
+          <mxGeometry x="850.0" y="700.0" width="350.0" height="138.0" as="geometry" />
         </mxCell>
-        <mxCell id="c30" value="&lt;p style=&quot;margin:0px;margin-top:4px;text-align:center;&quot;&gt;&lt;b&gt;PaymentService&lt;/b&gt;&lt;/p&gt;&lt;hr size=&quot;1&quot; style=&quot;border-style:solid;&quot;/&gt;&lt;p style=&quot;margin:0px;margin-left:6px;&quot;&gt;&lt;/p&gt;&lt;hr size=&quot;1&quot; style=&quot;border-style:solid;&quot;/&gt;&lt;p style=&quot;margin:0px;margin-left:6px;&quot;&gt;+ record_payment(charge_id, amount, method): Payment&lt;br/&gt;+ set_plan(charge_id, plan): None&lt;br/&gt;+ history(holder_id): list[Payment]&lt;/p&gt;" style="verticalAlign=top;align=left;overflow=fill;html=1;whiteSpace=wrap;fontSize=12;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="1">
-          <mxGeometry x="1210.0" y="640.0" width="340.0" height="92.0" as="geometry" />
+        <mxCell id="c30" value="&lt;p style=&quot;margin:0px;margin-top:4px;text-align:center;&quot;&gt;&lt;b&gt;PaymentService&lt;/b&gt;&lt;/p&gt;&lt;hr size=&quot;1&quot; style=&quot;border-style:solid;&quot;/&gt;&lt;p style=&quot;margin:0px;margin-left:6px;&quot;&gt;&lt;/p&gt;&lt;hr size=&quot;1&quot; style=&quot;border-style:solid;&quot;/&gt;&lt;p style=&quot;margin:0px;margin-left:6px;&quot;&gt;+ set_plan(charge_id, instalments)&lt;br/&gt;+ record_payment(charge_id, method, ...): Receipt&lt;br/&gt;+ get_receipt(receipt_number): Receipt&lt;br/&gt;+ receipt_for_transaction(ref): Receipt&lt;br/&gt;+ history(holder_id): list[Payment]&lt;/p&gt;" style="verticalAlign=top;align=left;overflow=fill;html=1;whiteSpace=wrap;fontSize=12;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="1">
+          <mxGeometry x="1230.0" y="700.0" width="350.0" height="122.0" as="geometry" />
         </mxCell>
-        <mxCell id="c31" value="&lt;p style=&quot;margin:0px;margin-top:4px;text-align:center;&quot;&gt;&lt;i&gt;&amp;laquo;factory&amp;raquo;&lt;/i&gt;&lt;br/&gt;&lt;b&gt;PlotHolderFactory&lt;/b&gt;&lt;/p&gt;&lt;hr size=&quot;1&quot; style=&quot;border-style:solid;&quot;/&gt;&lt;p style=&quot;margin:0px;margin-left:6px;&quot;&gt;&lt;/p&gt;&lt;hr size=&quot;1&quot; style=&quot;border-style:solid;&quot;/&gt;&lt;p style=&quot;margin:0px;margin-left:6px;&quot;&gt;+ create(membership_type, **details): PlotHolder&lt;/p&gt;" style="verticalAlign=top;align=left;overflow=fill;html=1;whiteSpace=wrap;fontSize=12;fillColor=#d5e8d4;strokeColor=#82b366;" vertex="1" parent="1">
-          <mxGeometry x="1580.0" y="640.0" width="340.0" height="78.0" as="geometry" />
+        <mxCell id="c31" value="&lt;p style=&quot;margin:0px;margin-top:4px;text-align:center;&quot;&gt;&lt;i&gt;&amp;laquo;factory&amp;raquo;&lt;/i&gt;&lt;br/&gt;&lt;b&gt;PlotHolderFactory&lt;/b&gt;&lt;/p&gt;&lt;hr size=&quot;1&quot; style=&quot;border-style:solid;&quot;/&gt;&lt;p style=&quot;margin:0px;margin-left:6px;&quot;&gt;&lt;/p&gt;&lt;hr size=&quot;1&quot; style=&quot;border-style:solid;&quot;/&gt;&lt;p style=&quot;margin:0px;margin-left:6px;&quot;&gt;+ create(membership_type, ...): PlotHolder {static}&lt;br/&gt;+ register(membership_type, builder) {static}&lt;/p&gt;" style="verticalAlign=top;align=left;overflow=fill;html=1;whiteSpace=wrap;fontSize=12;fillColor=#d5e8d4;strokeColor=#82b366;" vertex="1" parent="1">
+          <mxGeometry x="1610.0" y="700.0" width="350.0" height="92.0" as="geometry" />
         </mxCell>
-        <mxCell id="c32" value="&lt;p style=&quot;margin:0px;margin-top:4px;text-align:center;&quot;&gt;&lt;i&gt;&amp;laquo;utility module&amp;raquo;&lt;/i&gt;&lt;br/&gt;&lt;b&gt;validators&lt;/b&gt;&lt;/p&gt;&lt;hr size=&quot;1&quot; style=&quot;border-style:solid;&quot;/&gt;&lt;p style=&quot;margin:0px;margin-left:6px;&quot;&gt;&lt;/p&gt;&lt;hr size=&quot;1&quot; style=&quot;border-style:solid;&quot;/&gt;&lt;p style=&quot;margin:0px;margin-left:6px;&quot;&gt;+ require_text(value, field): str&lt;br/&gt;+ require_email(value): str&lt;br/&gt;+ require_uk_phone(value): str&lt;br/&gt;+ require_positive(value, field)&lt;/p&gt;" style="verticalAlign=top;align=left;overflow=fill;html=1;whiteSpace=wrap;fontSize=12;fillColor=#f5f5f5;strokeColor=#666666;" vertex="1" parent="1">
-          <mxGeometry x="470.0" y="820.0" width="340.0" height="122.0" as="geometry" />
+        <mxCell id="c32" value="&lt;p style=&quot;margin:0px;margin-top:4px;text-align:center;&quot;&gt;&lt;b&gt;ChargeCalculator&lt;/b&gt;&lt;/p&gt;&lt;hr size=&quot;1&quot; style=&quot;border-style:solid;&quot;/&gt;&lt;p style=&quot;margin:0px;margin-left:6px;&quot;&gt;- rates: ChargeRates&lt;/p&gt;&lt;hr size=&quot;1&quot; style=&quot;border-style:solid;&quot;/&gt;&lt;p style=&quot;margin:0px;margin-left:6px;&quot;&gt;+ calculate(plot, holder): ChargeBreakdown&lt;/p&gt;" style="verticalAlign=top;align=left;overflow=fill;html=1;whiteSpace=wrap;fontSize=12;fillColor=#d5e8d4;strokeColor=#82b366;" vertex="1" parent="1">
+          <mxGeometry x="850.0" y="905.0" width="350.0" height="80.0" as="geometry" />
         </mxCell>
-        <mxCell id="c33" value="&lt;p style=&quot;margin:0px;margin-top:4px;text-align:center;&quot;&gt;&lt;b&gt;ChargeCalculator&lt;/b&gt;&lt;/p&gt;&lt;hr size=&quot;1&quot; style=&quot;border-style:solid;&quot;/&gt;&lt;p style=&quot;margin:0px;margin-left:6px;&quot;&gt;- rates: ChargeRates&lt;/p&gt;&lt;hr size=&quot;1&quot; style=&quot;border-style:solid;&quot;/&gt;&lt;p style=&quot;margin:0px;margin-left:6px;&quot;&gt;+ calculate(plot, holder): ChargeBreakdown&lt;/p&gt;" style="verticalAlign=top;align=left;overflow=fill;html=1;whiteSpace=wrap;fontSize=12;fillColor=#d5e8d4;strokeColor=#82b366;" vertex="1" parent="1">
-          <mxGeometry x="840.0" y="820.0" width="340.0" height="80.0" as="geometry" />
+        <mxCell id="c33" value="&lt;p style=&quot;margin:0px;margin-top:4px;text-align:center;&quot;&gt;&lt;i&gt;&amp;laquo;builder&amp;raquo;&lt;/i&gt;&lt;br/&gt;&lt;b&gt;ReceiptBuilder&lt;/b&gt;&lt;/p&gt;&lt;hr size=&quot;1&quot; style=&quot;border-style:solid;&quot;/&gt;&lt;p style=&quot;margin:0px;margin-left:6px;&quot;&gt;&lt;/p&gt;&lt;hr size=&quot;1&quot; style=&quot;border-style:solid;&quot;/&gt;&lt;p style=&quot;margin:0px;margin-left:6px;&quot;&gt;+ for_payment(payment): ReceiptBuilder&lt;br/&gt;+ with_charge(charge): ReceiptBuilder&lt;br/&gt;+ with_holder(holder): ReceiptBuilder&lt;br/&gt;+ issued_on(date): ReceiptBuilder&lt;br/&gt;+ build(): Receipt&lt;/p&gt;" style="verticalAlign=top;align=left;overflow=fill;html=1;whiteSpace=wrap;fontSize=12;fillColor=#d5e8d4;strokeColor=#82b366;" vertex="1" parent="1">
+          <mxGeometry x="1230.0" y="905.0" width="350.0" height="138.0" as="geometry" />
         </mxCell>
-        <mxCell id="c34" value="&lt;p style=&quot;margin:0px;margin-top:4px;text-align:center;&quot;&gt;&lt;i&gt;&amp;laquo;builder&amp;raquo;&lt;/i&gt;&lt;br/&gt;&lt;b&gt;ReceiptBuilder&lt;/b&gt;&lt;/p&gt;&lt;hr size=&quot;1&quot; style=&quot;border-style:solid;&quot;/&gt;&lt;p style=&quot;margin:0px;margin-left:6px;&quot;&gt;&lt;/p&gt;&lt;hr size=&quot;1&quot; style=&quot;border-style:solid;&quot;/&gt;&lt;p style=&quot;margin:0px;margin-left:6px;&quot;&gt;+ for_payment(payment): ReceiptBuilder&lt;br/&gt;+ with_charge(charge): ReceiptBuilder&lt;br/&gt;+ with_holder(holder): ReceiptBuilder&lt;br/&gt;+ build(): Receipt&lt;/p&gt;" style="verticalAlign=top;align=left;overflow=fill;html=1;whiteSpace=wrap;fontSize=12;fillColor=#d5e8d4;strokeColor=#82b366;" vertex="1" parent="1">
-          <mxGeometry x="1210.0" y="820.0" width="340.0" height="122.0" as="geometry" />
+        <mxCell id="c34" value="&lt;p style=&quot;margin:0px;margin-top:4px;text-align:center;&quot;&gt;&lt;i&gt;&amp;laquo;simulated&amp;raquo;&lt;/i&gt;&lt;br/&gt;&lt;b&gt;PaymentProcessor&lt;/b&gt;&lt;/p&gt;&lt;hr size=&quot;1&quot; style=&quot;border-style:solid;&quot;/&gt;&lt;p style=&quot;margin:0px;margin-left:6px;&quot;&gt;- decline_rate: float = 0.0&lt;/p&gt;&lt;hr size=&quot;1&quot; style=&quot;border-style:solid;&quot;/&gt;&lt;p style=&quot;margin:0px;margin-left:6px;&quot;&gt;+ process(amount_pence, method): bool&lt;/p&gt;" style="verticalAlign=top;align=left;overflow=fill;html=1;whiteSpace=wrap;fontSize=12;fillColor=#d5e8d4;strokeColor=#82b366;" vertex="1" parent="1">
+          <mxGeometry x="1610.0" y="905.0" width="350.0" height="94.0" as="geometry" />
         </mxCell>
-        <mxCell id="c35" value="&lt;p style=&quot;margin:0px;margin-top:4px;text-align:center;&quot;&gt;&lt;i&gt;&amp;laquo;simulated&amp;raquo;&lt;/i&gt;&lt;br/&gt;&lt;b&gt;PaymentProcessor&lt;/b&gt;&lt;/p&gt;&lt;hr size=&quot;1&quot; style=&quot;border-style:solid;&quot;/&gt;&lt;p style=&quot;margin:0px;margin-left:6px;&quot;&gt;&lt;/p&gt;&lt;hr size=&quot;1&quot; style=&quot;border-style:solid;&quot;/&gt;&lt;p style=&quot;margin:0px;margin-left:6px;&quot;&gt;+ process(amount_pence, method): bool&lt;/p&gt;" style="verticalAlign=top;align=left;overflow=fill;html=1;whiteSpace=wrap;fontSize=12;fillColor=#d5e8d4;strokeColor=#82b366;" vertex="1" parent="1">
-          <mxGeometry x="1580.0" y="820.0" width="340.0" height="78.0" as="geometry" />
+        <mxCell id="c35" value="&lt;p style=&quot;margin:0px;margin-top:4px;text-align:center;&quot;&gt;&lt;i&gt;&amp;laquo;configuration (injected, not a Singleton)&amp;raquo;&lt;/i&gt;&lt;br/&gt;&lt;b&gt;ChargeRates&lt;/b&gt;&lt;/p&gt;&lt;hr size=&quot;1&quot; style=&quot;border-style:solid;&quot;/&gt;&lt;p style=&quot;margin:0px;margin-left:6px;&quot;&gt;- rent_per_m2_pence: int = 40&lt;br/&gt;- facilities_levy_pence: int = 1500&lt;/p&gt;" style="verticalAlign=top;align=left;overflow=fill;html=1;whiteSpace=wrap;fontSize=12;fillColor=#fff2cc;strokeColor=#d6b656;" vertex="1" parent="1">
+          <mxGeometry x="850.0" y="1040.0" width="350.0" height="84.0" as="geometry" />
         </mxCell>
-        <mxCell id="c36" value="&lt;p style=&quot;margin:0px;margin-top:4px;text-align:center;&quot;&gt;&lt;i&gt;&amp;laquo;configuration&amp;raquo;&lt;/i&gt;&lt;br/&gt;&lt;b&gt;ChargeRates&lt;/b&gt;&lt;/p&gt;&lt;hr size=&quot;1&quot; style=&quot;border-style:solid;&quot;/&gt;&lt;p style=&quot;margin:0px;margin-left:6px;&quot;&gt;- rent_per_m2_pence: int = 40&lt;br/&gt;- facilities_levy_pence: int = 1500&lt;/p&gt;" style="verticalAlign=top;align=left;overflow=fill;html=1;whiteSpace=wrap;fontSize=12;fillColor=#fff2cc;strokeColor=#d6b656;" vertex="1" parent="1">
-          <mxGeometry x="840.0" y="970.0" width="340.0" height="84.0" as="geometry" />
+        <mxCell id="c51" value="Observer: every view subscribes to the facade. After each successful change the facade calls notify(event); views run refresh(). Failed requests send no event." style="shape=note;whiteSpace=wrap;html=1;size=14;fillColor=#fff2cc;strokeColor=#d6b656;align=left;spacingLeft=6;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="1610.0" y="1040.0" width="350.0" height="61.0" as="geometry" />
         </mxCell>
-        <mxCell id="c37" value="&lt;p style=&quot;margin:0px;margin-top:4px;text-align:center;&quot;&gt;&lt;i&gt;&amp;laquo;exception hierarchy&amp;raquo;&lt;/i&gt;&lt;br/&gt;&lt;b&gt;errors&lt;/b&gt;&lt;/p&gt;&lt;hr size=&quot;1&quot; style=&quot;border-style:solid;&quot;/&gt;&lt;p style=&quot;margin:0px;margin-left:6px;&quot;&gt;GreenRootsError (base, extends Exception)&lt;br/&gt;├ ValidationError&lt;br/&gt;├ NotFoundError&lt;br/&gt;└ BusinessRuleError&lt;br/&gt;  ├ PlotUnavailableError&lt;br/&gt;  ├ AllocationLimitError&lt;br/&gt;  └ PaymentError&lt;/p&gt;" style="verticalAlign=top;align=left;overflow=fill;html=1;whiteSpace=wrap;fontSize=12;fillColor=#f8cecc;strokeColor=#b85450;" vertex="1" parent="1">
-          <mxGeometry x="60.0" y="935.0" width="330.0" height="160.0" as="geometry" />
+        <mxCell id="c53" value="&lt;p style=&quot;margin:0px;margin-top:4px;text-align:center;&quot;&gt;&lt;b&gt;InMemoryRepository&lt;/b&gt;&lt;/p&gt;&lt;hr size=&quot;1&quot; style=&quot;border-style:solid;&quot;/&gt;&lt;p style=&quot;margin:0px;margin-left:6px;&quot;&gt;- entity_name: str&lt;br/&gt;- items: dict[str, object]&lt;/p&gt;&lt;hr size=&quot;1&quot; style=&quot;border-style:solid;&quot;/&gt;&lt;p style=&quot;margin:0px;margin-left:6px;&quot;&gt;+ add(item_id, item): None&lt;br/&gt;+ get(item_id): object&lt;br/&gt;+ get_all(): list&lt;br/&gt;+ remove(item_id): object&lt;br/&gt;+ exists(item_id): bool&lt;br/&gt;+ find(predicate): list&lt;br/&gt;+ find_first(predicate): object | None&lt;br/&gt;+ count(): int&lt;/p&gt;" style="verticalAlign=top;align=left;overflow=fill;html=1;whiteSpace=wrap;fontSize=12;fillColor=#ffe6cc;strokeColor=#d79b00;" vertex="1" parent="1">
+          <mxGeometry x="470.0" y="1205.0" width="300.0" height="200.0" as="geometry" />
         </mxCell>
-        <mxCell id="c51" value="Observer: every view subscribes to the facade. After each change the facade calls notify(event) and the subscribed views run refresh(), so screens stay in sync without polling." style="shape=note;whiteSpace=wrap;html=1;size=14;fillColor=#fff2cc;strokeColor=#d6b656;align=left;spacingLeft=6;fontSize=11;" vertex="1" parent="1">
-          <mxGeometry x="1580.0" y="970.0" width="340.0" height="61.0" as="geometry" />
+        <mxCell id="c54" value="&lt;p style=&quot;margin:0px;margin-top:4px;text-align:center;&quot;&gt;&lt;b&gt;IdGenerator&lt;/b&gt;&lt;/p&gt;&lt;hr size=&quot;1&quot; style=&quot;border-style:solid;&quot;/&gt;&lt;p style=&quot;margin:0px;margin-left:6px;&quot;&gt;- counters: dict[str, int]&lt;/p&gt;&lt;hr size=&quot;1&quot; style=&quot;border-style:solid;&quot;/&gt;&lt;p style=&quot;margin:0px;margin-left:6px;&quot;&gt;+ next_id(prefix, width): str&lt;br/&gt;+ last_number(prefix): int&lt;/p&gt;" style="verticalAlign=top;align=left;overflow=fill;html=1;whiteSpace=wrap;fontSize=12;fillColor=#ffe6cc;strokeColor=#d79b00;" vertex="1" parent="1">
+          <mxGeometry x="850.0" y="1205.0" width="270.0" height="94.0" as="geometry" />
         </mxCell>
-        <mxCell id="c53" value="&lt;p style=&quot;margin:0px;margin-top:4px;text-align:center;&quot;&gt;&lt;b&gt;InMemoryRepository&lt;/b&gt;&lt;/p&gt;&lt;hr size=&quot;1&quot; style=&quot;border-style:solid;&quot;/&gt;&lt;p style=&quot;margin:0px;margin-left:6px;&quot;&gt;- items: dict[str, object]&lt;/p&gt;&lt;hr size=&quot;1&quot; style=&quot;border-style:solid;&quot;/&gt;&lt;p style=&quot;margin:0px;margin-left:6px;&quot;&gt;+ add(item_id, item): None&lt;br/&gt;+ get(item_id): object&lt;br/&gt;+ get_all(): list&lt;br/&gt;+ remove(item_id): None&lt;br/&gt;+ exists(item_id): bool&lt;br/&gt;+ find(predicate): list&lt;br/&gt;+ count(): int&lt;/p&gt;" style="verticalAlign=top;align=left;overflow=fill;html=1;whiteSpace=wrap;fontSize=12;fillColor=#ffe6cc;strokeColor=#d79b00;" vertex="1" parent="1">
-          <mxGeometry x="470.0" y="1215.0" width="300.0" height="170.0" as="geometry" />
+        <mxCell id="c55" value="&lt;p style=&quot;margin:0px;margin-top:4px;text-align:center;&quot;&gt;&lt;i&gt;&amp;laquo;planned – Sprint 5, user-initiated&amp;raquo;&lt;/i&gt;&lt;br/&gt;&lt;b&gt;DataExporter&lt;/b&gt;&lt;/p&gt;&lt;hr size=&quot;1&quot; style=&quot;border-style:solid;&quot;/&gt;&lt;p style=&quot;margin:0px;margin-left:6px;&quot;&gt;&lt;/p&gt;&lt;hr size=&quot;1&quot; style=&quot;border-style:solid;&quot;/&gt;&lt;p style=&quot;margin:0px;margin-left:6px;&quot;&gt;+ export_json(path, data): None&lt;br/&gt;+ export_csv(path, rows): None&lt;br/&gt;+ import_json(path): dict&lt;/p&gt;" style="verticalAlign=top;align=left;overflow=fill;html=1;whiteSpace=wrap;fontSize=12;fillColor=#ffe6cc;strokeColor=#d79b00;" vertex="1" parent="1">
+          <mxGeometry x="1170.0" y="1205.0" width="300.0" height="108.0" as="geometry" />
         </mxCell>
-        <mxCell id="c54" value="&lt;p style=&quot;margin:0px;margin-top:4px;text-align:center;&quot;&gt;&lt;b&gt;IdGenerator&lt;/b&gt;&lt;/p&gt;&lt;hr size=&quot;1&quot; style=&quot;border-style:solid;&quot;/&gt;&lt;p style=&quot;margin:0px;margin-left:6px;&quot;&gt;- counters: dict[str, int]&lt;/p&gt;&lt;hr size=&quot;1&quot; style=&quot;border-style:solid;&quot;/&gt;&lt;p style=&quot;margin:0px;margin-left:6px;&quot;&gt;+ next_id(prefix): str&lt;/p&gt;" style="verticalAlign=top;align=left;overflow=fill;html=1;whiteSpace=wrap;fontSize=12;fillColor=#ffe6cc;strokeColor=#d79b00;" vertex="1" parent="1">
-          <mxGeometry x="840.0" y="1215.0" width="260.0" height="80.0" as="geometry" />
+        <mxCell id="c56" value="DRY: one generic repository class is instantiated per entity type (sites, managers, holders, allocations, charges, receipts, announcements). Look-ups by ID are O(1). Nothing is written to disk unless the user exports (FR-I3)." style="shape=note;whiteSpace=wrap;html=1;size=14;fillColor=#fff2cc;strokeColor=#d6b656;align=left;spacingLeft=6;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="1580.0" y="1205.0" width="410.0" height="76.0" as="geometry" />
         </mxCell>
-        <mxCell id="c55" value="&lt;p style=&quot;margin:0px;margin-top:4px;text-align:center;&quot;&gt;&lt;i&gt;&amp;laquo;optional, user-initiated&amp;raquo;&lt;/i&gt;&lt;br/&gt;&lt;b&gt;DataExporter&lt;/b&gt;&lt;/p&gt;&lt;hr size=&quot;1&quot; style=&quot;border-style:solid;&quot;/&gt;&lt;p style=&quot;margin:0px;margin-left:6px;&quot;&gt;&lt;/p&gt;&lt;hr size=&quot;1&quot; style=&quot;border-style:solid;&quot;/&gt;&lt;p style=&quot;margin:0px;margin-left:6px;&quot;&gt;+ export_json(path, data): None&lt;br/&gt;+ export_csv(path, rows): None&lt;br/&gt;+ import_json(path): dict&lt;/p&gt;" style="verticalAlign=top;align=left;overflow=fill;html=1;whiteSpace=wrap;fontSize=12;fillColor=#ffe6cc;strokeColor=#d79b00;" vertex="1" parent="1">
-          <mxGeometry x="1170.0" y="1215.0" width="300.0" height="108.0" as="geometry" />
+        <mxCell id="c57" value="Composition root: app_factory.build_application() creates the repositories → services → facade, passing each dependency through the constructor (DIP). main.py and the tests both use it; tests inject a fixed 'today' and a simulated payment processor." style="shape=note;whiteSpace=wrap;html=1;size=14;fillColor=#fff2cc;strokeColor=#d6b656;align=left;spacingLeft=6;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="60.0" y="1205.0" width="370.0" height="76.0" as="geometry" />
         </mxCell>
-        <mxCell id="c56" value="DRY: one generic repository class is instantiated per entity type (sites, holders, allocations, charges, announcements). Look-ups by ID are O(1) dict operations. Nothing is written to disk unless the user exports (FR-I3)." style="shape=note;whiteSpace=wrap;html=1;size=14;fillColor=#fff2cc;strokeColor=#d6b656;align=left;spacingLeft=6;fontSize=11;" vertex="1" parent="1">
-          <mxGeometry x="1580.0" y="1215.0" width="400.0" height="76.0" as="geometry" />
+        <mxCell id="c61" value="&lt;p style=&quot;margin:0px;margin-top:4px;text-align:center;&quot;&gt;&lt;i&gt;&amp;laquo;exception hierarchy&amp;raquo;&lt;/i&gt;&lt;br/&gt;&lt;b&gt;errors&lt;/b&gt;&lt;/p&gt;&lt;hr size=&quot;1&quot; style=&quot;border-style:solid;&quot;/&gt;&lt;p style=&quot;margin:0px;margin-left:6px;&quot;&gt;GreenRootsError (base, extends Exception)&lt;br/&gt;├ ValidationError&lt;br/&gt;├ NotFoundError&lt;br/&gt;└ BusinessRuleError&lt;br/&gt;  ├ PlotUnavailableError&lt;br/&gt;  ├ AllocationLimitError&lt;br/&gt;  └ PaymentError&lt;/p&gt;" style="verticalAlign=top;align=left;overflow=fill;html=1;whiteSpace=wrap;fontSize=12;fillColor=#f8cecc;strokeColor=#b85450;" vertex="1" parent="1">
+          <mxGeometry x="470.0" y="1485.0" width="300.0" height="160.0" as="geometry" />
         </mxCell>
-        <mxCell id="c57" value="Composition root: main.py creates repositories → services → facade → MainWindow and passes each dependency through the constructor (Dependency Inversion Principle)." style="shape=note;whiteSpace=wrap;html=1;size=14;fillColor=#fff2cc;strokeColor=#d6b656;align=left;spacingLeft=6;fontSize=11;" vertex="1" parent="1">
-          <mxGeometry x="60.0" y="1215.0" width="360.0" height="61.0" as="geometry" />
+        <mxCell id="c62" value="&lt;p style=&quot;margin:0px;margin-top:4px;text-align:center;&quot;&gt;&lt;i&gt;&amp;laquo;module&amp;raquo;&lt;/i&gt;&lt;br/&gt;&lt;b&gt;validators&lt;/b&gt;&lt;/p&gt;&lt;hr size=&quot;1&quot; style=&quot;border-style:solid;&quot;/&gt;&lt;p style=&quot;margin:0px;margin-left:6px;&quot;&gt;&lt;/p&gt;&lt;hr size=&quot;1&quot; style=&quot;border-style:solid;&quot;/&gt;&lt;p style=&quot;margin:0px;margin-left:6px;&quot;&gt;+ require_text(value, field, max_length, multiline)&lt;br/&gt;+ optional_text(value, field, ...)&lt;br/&gt;+ require_email(value): str&lt;br/&gt;+ require_uk_phone(value): str&lt;br/&gt;+ require_positive_number(value, field, maximum)&lt;br/&gt;+ require_int_in_range(value, field, ...)&lt;br/&gt;+ require_date(value, field): date&lt;br/&gt;+ parse_enum(enum_cls, value, field)&lt;/p&gt;" style="verticalAlign=top;align=left;overflow=fill;html=1;whiteSpace=wrap;fontSize=12;fillColor=#f5f5f5;strokeColor=#666666;" vertex="1" parent="1">
+          <mxGeometry x="850.0" y="1485.0" width="330.0" height="182.0" as="geometry" />
         </mxCell>
-        <mxCell id="t1" value="GreenRoots Allotment Management System – Layered Architecture Class Diagram  ·  v1.0, Sprint 1, 24 Nov 2026" style="text;html=1;align=left;verticalAlign=middle;fontSize=15;fontColor=#000000;fontStyle=1;" vertex="1" parent="1">
-          <mxGeometry x="30.0" y="12.0" width="1000.0" height="24.0" as="geometry" />
+        <mxCell id="c63" value="&lt;p style=&quot;margin:0px;margin-top:4px;text-align:center;&quot;&gt;&lt;i&gt;&amp;laquo;module&amp;raquo;&lt;/i&gt;&lt;br/&gt;&lt;b&gt;money&lt;/b&gt;&lt;/p&gt;&lt;hr size=&quot;1&quot; style=&quot;border-style:solid;&quot;/&gt;&lt;p style=&quot;margin:0px;margin-left:6px;&quot;&gt;&lt;/p&gt;&lt;hr size=&quot;1&quot; style=&quot;border-style:solid;&quot;/&gt;&lt;p style=&quot;margin:0px;margin-left:6px;&quot;&gt;+ round_half_up(value): int&lt;br/&gt;+ format_pence(pence): str&lt;br/&gt;+ pounds_to_pence(value): int&lt;/p&gt;" style="verticalAlign=top;align=left;overflow=fill;html=1;whiteSpace=wrap;fontSize=12;fillColor=#f5f5f5;strokeColor=#666666;" vertex="1" parent="1">
+          <mxGeometry x="1260.0" y="1485.0" width="300.0" height="108.0" as="geometry" />
+        </mxCell>
+        <mxCell id="c64" value="Design refinement (Sprint 2): validators and errors moved here from the business layer because the domain models also need them; keeping them in business would have created a circular dependency (models → business → models)." style="shape=note;whiteSpace=wrap;html=1;size=14;fillColor=#fff2cc;strokeColor=#d6b656;align=left;spacingLeft=6;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="1630.0" y="1485.0" width="360.0" height="76.0" as="geometry" />
+        </mxCell>
+        <mxCell id="t1" value="GreenRoots Allotment Management System – Layered Architecture Class Diagram  ·  v1.1 (as implemented), Sprint 2-3, 25 Nov 2026" style="text;html=1;align=left;verticalAlign=middle;fontSize=15;fontColor=#000000;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="30.0" y="12.0" width="1100.0" height="24.0" as="geometry" />
         </mxCell>
         <mxCell id="t18" value="1" style="text;html=1;align=center;verticalAlign=middle;fontSize=11;fontColor=#000000;" vertex="1" parent="1">
           <mxGeometry x="244.0" y="118.0" width="40.0" height="16.0" as="geometry" />
@@ -112,7 +121,7 @@
         <mxCell id="t19" value="1..*" style="text;html=1;align=center;verticalAlign=middle;fontSize=11;fontColor=#000000;" vertex="1" parent="1">
           <mxGeometry x="386.0" y="118.0" width="40.0" height="16.0" as="geometry" />
         </mxCell>
-        <mxCell id="t59" value="1" style="text;html=1;align=center;verticalAlign=middle;fontSize=11;fontColor=#000000;" vertex="1" parent="1">
+        <mxCell id="t50" value="1" style="text;html=1;align=center;verticalAlign=middle;fontSize=11;fontColor=#000000;" vertex="1" parent="1">
           <mxGeometry x="302.0" y="580.0" width="40.0" height="16.0" as="geometry" />
         </mxCell>
         <mxCell id="e11" value="" style="endArrow=block;endFill=0;endSize=14;exitX=0.5000;exitY=0.0000;exitDx=0;exitDy=0;entryX=1.0000;entryY=0.3896;entryDx=0;entryDy=0;html=1;rounded=0;fontSize=11;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="c5" target="c4">
@@ -163,105 +172,91 @@
         <mxCell id="e23" value="" style="endArrow=block;endFill=0;endSize=14;exitX=0.5000;exitY=0.0000;exitDx=0;exitDy=0;entryX=0.5000;entryY=1.0000;entryDx=0;entryDy=0;html=1;rounded=0;fontSize=11;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="c22" target="c21">
           <mxGeometry relative="1" as="geometry" />
         </mxCell>
-        <mxCell id="e38" value="" style="startArrow=diamondThin;startFill=0;startSize=16;endArrow=none;exitX=1.0000;exitY=0.0658;exitDx=0;exitDy=0;entryX=0.1471;entryY=1.0000;entryDx=0;entryDy=0;html=1;rounded=0;fontSize=11;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="c22" target="c24">
+        <mxCell id="e36" value="" style="startArrow=diamondThin;startFill=0;startSize=16;endArrow=none;exitX=1.0000;exitY=0.2156;exitDx=0;exitDy=0;entryX=0.1429;entryY=1.0000;entryDx=0;entryDy=0;html=1;rounded=0;fontSize=11;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="c22" target="c24">
           <mxGeometry relative="1" as="geometry">
             <Array as="points">
-              <mxPoint x="410.0" y="620.0" />
-              <mxPoint x="410.0" y="600.0" />
-              <mxPoint x="520.0" y="600.0" />
+              <mxPoint x="520.0" y="672.0" />
             </Array>
           </mxGeometry>
         </mxCell>
-        <mxCell id="e39" value="" style="startArrow=diamondThin;startFill=0;startSize=16;endArrow=none;exitX=1.0000;exitY=0.0658;exitDx=0;exitDy=0;entryX=0.1471;entryY=1.0000;entryDx=0;entryDy=0;html=1;rounded=0;fontSize=11;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="c22" target="c25">
+        <mxCell id="e37" value="" style="startArrow=diamondThin;startFill=0;startSize=16;endArrow=none;exitX=1.0000;exitY=0.2156;exitDx=0;exitDy=0;entryX=0.1429;entryY=1.0000;entryDx=0;entryDy=0;html=1;rounded=0;fontSize=11;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="c22" target="c25">
           <mxGeometry relative="1" as="geometry">
             <Array as="points">
-              <mxPoint x="410.0" y="620.0" />
-              <mxPoint x="410.0" y="600.0" />
-              <mxPoint x="890.0" y="600.0" />
+              <mxPoint x="900.0" y="672.0" />
             </Array>
           </mxGeometry>
         </mxCell>
-        <mxCell id="e40" value="" style="startArrow=diamondThin;startFill=0;startSize=16;endArrow=none;exitX=1.0000;exitY=0.0658;exitDx=0;exitDy=0;entryX=0.1471;entryY=1.0000;entryDx=0;entryDy=0;html=1;rounded=0;fontSize=11;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="c22" target="c26">
+        <mxCell id="e38" value="" style="startArrow=diamondThin;startFill=0;startSize=16;endArrow=none;exitX=1.0000;exitY=0.2156;exitDx=0;exitDy=0;entryX=0.1429;entryY=1.0000;entryDx=0;entryDy=0;html=1;rounded=0;fontSize=11;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="c22" target="c26">
           <mxGeometry relative="1" as="geometry">
             <Array as="points">
-              <mxPoint x="410.0" y="620.0" />
-              <mxPoint x="410.0" y="600.0" />
-              <mxPoint x="1260.0" y="600.0" />
+              <mxPoint x="1280.0" y="672.0" />
             </Array>
           </mxGeometry>
         </mxCell>
-        <mxCell id="e41" value="" style="startArrow=diamondThin;startFill=0;startSize=16;endArrow=none;exitX=1.0000;exitY=0.0658;exitDx=0;exitDy=0;entryX=0.1471;entryY=1.0000;entryDx=0;entryDy=0;html=1;rounded=0;fontSize=11;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="c22" target="c27">
+        <mxCell id="e39" value="" style="startArrow=diamondThin;startFill=0;startSize=16;endArrow=none;exitX=1.0000;exitY=0.2156;exitDx=0;exitDy=0;entryX=0.1429;entryY=1.0000;entryDx=0;entryDy=0;html=1;rounded=0;fontSize=11;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="c22" target="c27">
           <mxGeometry relative="1" as="geometry">
             <Array as="points">
-              <mxPoint x="410.0" y="620.0" />
-              <mxPoint x="410.0" y="600.0" />
-              <mxPoint x="1630.0" y="600.0" />
+              <mxPoint x="1660.0" y="672.0" />
             </Array>
           </mxGeometry>
         </mxCell>
-        <mxCell id="e42" value="" style="startArrow=diamondThin;startFill=0;startSize=16;endArrow=none;exitX=1.0000;exitY=0.0658;exitDx=0;exitDy=0;entryX=0.2647;entryY=0.0000;entryDx=0;entryDy=0;html=1;rounded=0;fontSize=11;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="c22" target="c28">
+        <mxCell id="e40" value="" style="startArrow=diamondThin;startFill=0;startSize=16;endArrow=none;exitX=1.0000;exitY=0.2156;exitDx=0;exitDy=0;entryX=0.2571;entryY=0.0000;entryDx=0;entryDy=0;html=1;rounded=0;fontSize=11;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="c22" target="c28">
           <mxGeometry relative="1" as="geometry">
             <Array as="points">
-              <mxPoint x="410.0" y="620.0" />
-              <mxPoint x="410.0" y="600.0" />
-              <mxPoint x="560.0" y="600.0" />
+              <mxPoint x="560.0" y="672.0" />
             </Array>
           </mxGeometry>
         </mxCell>
-        <mxCell id="e43" value="" style="startArrow=diamondThin;startFill=0;startSize=16;endArrow=none;exitX=1.0000;exitY=0.0658;exitDx=0;exitDy=0;entryX=0.2647;entryY=0.0000;entryDx=0;entryDy=0;html=1;rounded=0;fontSize=11;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="c22" target="c29">
+        <mxCell id="e41" value="" style="startArrow=diamondThin;startFill=0;startSize=16;endArrow=none;exitX=1.0000;exitY=0.2156;exitDx=0;exitDy=0;entryX=0.2571;entryY=0.0000;entryDx=0;entryDy=0;html=1;rounded=0;fontSize=11;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="c22" target="c29">
           <mxGeometry relative="1" as="geometry">
             <Array as="points">
-              <mxPoint x="410.0" y="620.0" />
-              <mxPoint x="410.0" y="600.0" />
-              <mxPoint x="930.0" y="600.0" />
+              <mxPoint x="940.0" y="672.0" />
             </Array>
           </mxGeometry>
         </mxCell>
-        <mxCell id="e44" value="" style="startArrow=diamondThin;startFill=0;startSize=16;endArrow=none;exitX=1.0000;exitY=0.0658;exitDx=0;exitDy=0;entryX=0.2647;entryY=0.0000;entryDx=0;entryDy=0;html=1;rounded=0;fontSize=11;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="c22" target="c30">
+        <mxCell id="e42" value="" style="startArrow=diamondThin;startFill=0;startSize=16;endArrow=none;exitX=1.0000;exitY=0.2156;exitDx=0;exitDy=0;entryX=0.2571;entryY=0.0000;entryDx=0;entryDy=0;html=1;rounded=0;fontSize=11;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="c22" target="c30">
           <mxGeometry relative="1" as="geometry">
             <Array as="points">
-              <mxPoint x="410.0" y="620.0" />
-              <mxPoint x="410.0" y="600.0" />
-              <mxPoint x="1300.0" y="600.0" />
+              <mxPoint x="1320.0" y="672.0" />
             </Array>
           </mxGeometry>
         </mxCell>
-        <mxCell id="e45" value="" style="endArrow=open;endFill=0;endSize=10;exitX=0.0000;exitY=0.3704;exitDx=0;exitDy=0;entryX=1.0000;entryY=0.2899;entryDx=0;entryDy=0;html=1;rounded=0;fontSize=11;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="c25" target="c24">
+        <mxCell id="e43" value="" style="endArrow=open;endFill=0;endSize=10;exitX=0.0000;exitY=0.2353;exitDx=0;exitDy=0;entryX=1.0000;entryY=0.1754;entryDx=0;entryDy=0;html=1;rounded=0;fontSize=11;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="c25" target="c24">
           <mxGeometry relative="1" as="geometry" />
         </mxCell>
-        <mxCell id="e46" value="" style="endArrow=open;endFill=0;endSize=10;dashed=1;exitX=0.7353;exitY=1.0000;exitDx=0;exitDy=0;entryX=0.7353;entryY=0.0000;entryDx=0;entryDy=0;html=1;rounded=0;fontSize=11;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="c27" target="c31">
+        <mxCell id="e44" value="" style="endArrow=open;endFill=0;endSize=10;dashed=1;exitX=0.7143;exitY=1.0000;exitDx=0;exitDy=0;entryX=0.7143;entryY=0.0000;entryDx=0;entryDy=0;html=1;rounded=0;fontSize=11;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="c27" target="c31">
           <mxGeometry relative="1" as="geometry" />
         </mxCell>
-        <mxCell id="t63" value="«create»" style="text;html=1;align=center;verticalAlign=middle;fontSize=11;labelBackgroundColor=#ffffff;" vertex="1" parent="1">
-          <mxGeometry x="1844.6" y="575.5" width="50.8" height="17.0" as="geometry" />
+        <mxCell id="t66" value="«create»" style="text;html=1;align=center;verticalAlign=middle;fontSize=11;labelBackgroundColor=#ffffff;" vertex="1" parent="1">
+          <mxGeometry x="1874.6" y="620.5" width="50.8" height="17.0" as="geometry" />
         </mxCell>
-        <mxCell id="e47" value="" style="endArrow=open;endFill=0;endSize=10;dashed=1;exitX=0.7353;exitY=1.0000;exitDx=0;exitDy=0;entryX=0.7353;entryY=0.0000;entryDx=0;entryDy=0;html=1;rounded=0;fontSize=11;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="c29" target="c33">
+        <mxCell id="e45" value="" style="endArrow=open;endFill=0;endSize=10;dashed=1;exitX=0.7143;exitY=1.0000;exitDx=0;exitDy=0;entryX=0.7143;entryY=0.0000;entryDx=0;entryDy=0;html=1;rounded=0;fontSize=11;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="c29" target="c32">
           <mxGeometry relative="1" as="geometry" />
         </mxCell>
-        <mxCell id="t64" value="«use»" style="text;html=1;align=center;verticalAlign=middle;fontSize=11;labelBackgroundColor=#ffffff;" vertex="1" parent="1">
-          <mxGeometry x="1106.0" y="767.5" width="38.0" height="17.0" as="geometry" />
+        <mxCell id="t67" value="«use»" style="text;html=1;align=center;verticalAlign=middle;fontSize=11;labelBackgroundColor=#ffffff;" vertex="1" parent="1">
+          <mxGeometry x="1116.0" y="863.0" width="38.0" height="17.0" as="geometry" />
         </mxCell>
-        <mxCell id="e48" value="" style="endArrow=open;endFill=0;endSize=10;exitX=0.5000;exitY=1.0000;exitDx=0;exitDy=0;entryX=0.5000;entryY=0.0000;entryDx=0;entryDy=0;html=1;rounded=0;fontSize=11;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="c33" target="c36">
+        <mxCell id="e46" value="" style="endArrow=open;endFill=0;endSize=10;exitX=0.4857;exitY=1.0000;exitDx=0;exitDy=0;entryX=0.4857;entryY=0.0000;entryDx=0;entryDy=0;html=1;rounded=0;fontSize=11;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="c32" target="c35">
           <mxGeometry relative="1" as="geometry" />
         </mxCell>
-        <mxCell id="e49" value="" style="endArrow=open;endFill=0;endSize=10;dashed=1;exitX=0.5000;exitY=1.0000;exitDx=0;exitDy=0;entryX=0.5000;entryY=0.0000;entryDx=0;entryDy=0;html=1;rounded=0;fontSize=11;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="c30" target="c34">
+        <mxCell id="e47" value="" style="endArrow=open;endFill=0;endSize=10;dashed=1;exitX=0.4857;exitY=1.0000;exitDx=0;exitDy=0;entryX=0.4857;entryY=0.0000;entryDx=0;entryDy=0;html=1;rounded=0;fontSize=11;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="c30" target="c33">
           <mxGeometry relative="1" as="geometry" />
         </mxCell>
-        <mxCell id="t65" value="«use»" style="text;html=1;align=center;verticalAlign=middle;fontSize=11;labelBackgroundColor=#ffffff;" vertex="1" parent="1">
-          <mxGeometry x="1396.0" y="767.5" width="38.0" height="17.0" as="geometry" />
+        <mxCell id="t68" value="«use»" style="text;html=1;align=center;verticalAlign=middle;fontSize=11;labelBackgroundColor=#ffffff;" vertex="1" parent="1">
+          <mxGeometry x="1416.0" y="855.0" width="38.0" height="17.0" as="geometry" />
         </mxCell>
-        <mxCell id="e50" value="" style="endArrow=open;endFill=0;endSize=10;dashed=1;exitX=0.8824;exitY=1.0000;exitDx=0;exitDy=0;entryX=0.5000;entryY=0.0000;entryDx=0;entryDy=0;html=1;rounded=0;fontSize=11;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="c30" target="c35">
+        <mxCell id="e48" value="" style="endArrow=open;endFill=0;endSize=10;dashed=1;exitX=0.8571;exitY=1.0000;exitDx=0;exitDy=0;entryX=0.4857;entryY=0.0000;entryDx=0;entryDy=0;html=1;rounded=0;fontSize=11;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="c30" target="c34">
           <mxGeometry relative="1" as="geometry">
             <Array as="points">
-              <mxPoint x="1510.0" y="790.0" />
-              <mxPoint x="1750.0" y="790.0" />
+              <mxPoint x="1530.0" y="880.0" />
+              <mxPoint x="1780.0" y="880.0" />
             </Array>
           </mxGeometry>
         </mxCell>
-        <mxCell id="t66" value="«use»" style="text;html=1;align=center;verticalAlign=middle;fontSize=11;labelBackgroundColor=#ffffff;" vertex="1" parent="1">
-          <mxGeometry x="1621.0" y="781.5" width="38.0" height="17.0" as="geometry" />
+        <mxCell id="t69" value="«use»" style="text;html=1;align=center;verticalAlign=middle;fontSize=11;labelBackgroundColor=#ffffff;" vertex="1" parent="1">
+          <mxGeometry x="1651.0" y="871.5" width="38.0" height="17.0" as="geometry" />
         </mxCell>
-        <mxCell id="e58" value="" style="endArrow=open;endFill=0;endSize=10;exitX=0.0789;exitY=1.0000;exitDx=0;exitDy=0;entryX=0.7500;entryY=0.0000;entryDx=0;entryDy=0;html=1;rounded=0;fontSize=11;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="c4" target="c22">
+        <mxCell id="e49" value="" style="endArrow=open;endFill=0;endSize=10;exitX=0.0789;exitY=1.0000;exitDx=0;exitDy=0;entryX=0.8276;entryY=0.0000;entryDx=0;entryDy=0;html=1;rounded=0;fontSize=11;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="c4" target="c22">
           <mxGeometry relative="1" as="geometry">
             <Array as="points">
               <mxPoint x="445.0" y="575.0" />
@@ -269,32 +264,33 @@
             </Array>
           </mxGeometry>
         </mxCell>
-        <mxCell id="t67" value="uses + subscribes" style="text;html=1;align=center;verticalAlign=middle;fontSize=11;labelBackgroundColor=#ffffff;" vertex="1" parent="1">
+        <mxCell id="t70" value="uses + subscribes" style="text;html=1;align=center;verticalAlign=middle;fontSize=11;labelBackgroundColor=#ffffff;" vertex="1" parent="1">
           <mxGeometry x="396.8" y="343.5" width="96.4" height="17.0" as="geometry" />
         </mxCell>
-        <mxCell id="e60" value="" style="endArrow=open;endFill=0;endSize=10;dashed=1;entryX=0.5000;entryY=0.0000;entryDx=0;entryDy=0;html=1;rounded=0;fontSize=11;labelBackgroundColor=#ffffff;" edge="1" parent="1" target="c53">
+        <mxCell id="e58" value="" style="endArrow=open;endFill=0;endSize=10;dashed=1;entryX=0.5000;entryY=0.0000;entryDx=0;entryDy=0;html=1;rounded=0;fontSize=11;labelBackgroundColor=#ffffff;" edge="1" parent="1" target="c53">
           <mxGeometry relative="1" as="geometry">
             <mxPoint x="620.0" y="1130.0" as="sourcePoint" />
           </mxGeometry>
         </mxCell>
-        <mxCell id="t68" value="«use» injected" style="text;html=1;align=center;verticalAlign=middle;fontSize=11;labelBackgroundColor=#ffffff;" vertex="1" parent="1">
-          <mxGeometry x="580.5" y="1143.5" width="79.0" height="17.0" as="geometry" />
+        <mxCell id="t71" value="«use» injected" style="text;html=1;align=center;verticalAlign=middle;fontSize=11;labelBackgroundColor=#ffffff;" vertex="1" parent="1">
+          <mxGeometry x="580.5" y="1137.5" width="79.0" height="17.0" as="geometry" />
         </mxCell>
-        <mxCell id="e61" value="" style="endArrow=open;endFill=0;endSize=10;dashed=1;entryX=0.5000;entryY=0.0000;entryDx=0;entryDy=0;html=1;rounded=0;fontSize=11;labelBackgroundColor=#ffffff;" edge="1" parent="1" target="c54">
+        <mxCell id="e59" value="" style="endArrow=open;endFill=0;endSize=10;dashed=1;entryX=0.4815;entryY=0.0000;entryDx=0;entryDy=0;html=1;rounded=0;fontSize=11;labelBackgroundColor=#ffffff;" edge="1" parent="1" target="c54">
           <mxGeometry relative="1" as="geometry">
-            <mxPoint x="970.0" y="1130.0" as="sourcePoint" />
+            <mxPoint x="980.0" y="1130.0" as="sourcePoint" />
           </mxGeometry>
         </mxCell>
-        <mxCell id="t69" value="«use» injected" style="text;html=1;align=center;verticalAlign=middle;fontSize=11;labelBackgroundColor=#ffffff;" vertex="1" parent="1">
-          <mxGeometry x="930.5" y="1143.5" width="79.0" height="17.0" as="geometry" />
+        <mxCell id="t72" value="«use» injected" style="text;html=1;align=center;verticalAlign=middle;fontSize=11;labelBackgroundColor=#ffffff;" vertex="1" parent="1">
+          <mxGeometry x="940.5" y="1137.5" width="79.0" height="17.0" as="geometry" />
         </mxCell>
-        <mxCell id="e62" value="" style="endArrow=open;endFill=0;endSize=10;dashed=1;entryX=0.5000;entryY=0.0000;entryDx=0;entryDy=0;html=1;rounded=0;fontSize=11;labelBackgroundColor=#ffffff;" edge="1" parent="1" target="c55">
+        <mxCell id="e65" value="" style="endArrow=open;endFill=0;endSize=10;dashed=1;html=1;rounded=0;fontSize=11;labelBackgroundColor=#ffffff;" edge="1" parent="1">
           <mxGeometry relative="1" as="geometry">
-            <mxPoint x="1320.0" y="1130.0" as="sourcePoint" />
+            <mxPoint x="1000.0" y="1410.0" as="sourcePoint" />
+            <mxPoint x="1000.0" y="1440.0" as="targetPoint" />
           </mxGeometry>
         </mxCell>
-        <mxCell id="t70" value="«use»" style="text;html=1;align=center;verticalAlign=middle;fontSize=11;labelBackgroundColor=#ffffff;" vertex="1" parent="1">
-          <mxGeometry x="1301.0" y="1143.5" width="38.0" height="17.0" as="geometry" />
+        <mxCell id="t73" value="«use» by all layers" style="text;html=1;align=center;verticalAlign=middle;fontSize=11;labelBackgroundColor=#ffffff;" vertex="1" parent="1">
+          <mxGeometry x="950.4" y="1415.5" width="99.2" height="17.0" as="geometry" />
         </mxCell>
       </root>
     </mxGraphModel>

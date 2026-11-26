@@ -111,6 +111,17 @@
 | Buffer | 7–10 Dec | Contingency | Reserved for risks R2/R12 | – |
 | **Deadline** | **11 Dec** | Submit on Moodle | PDF report + zip of artefact | – |
 
+### Re-plan (25 November 2026)
+Because of limited availability later in the week, Sprints 2 and 3 were completed together on 25 Nov. The backend (all models, services, the facade and 124 tests) was finished early. The remaining sprints are unchanged in scope:
+
+| Sprint | New dates | Goal |
+|---|---|---|
+| 4 – Management & UI | from 26 Nov | Tkinter interface with Observer wiring; screenshots |
+| 5 – Hardening | after Sprint 4 | Optional JSON/CSV export, UI testing, defect fixing, refactoring |
+| 6 – Release & report | 4–6 Dec | Report, evaluation, PDF, zip, `v1.0` tag |
+
+This is an Agile response to a change in circumstances: the scope is kept, and the order of work is adjusted.
+
 Development spans **at least 14 calendar days** with commits pushed at the end of every sprint. This meets the requirement of more than 9 days and more than 5 commit-and-push sessions.
 
 ---
