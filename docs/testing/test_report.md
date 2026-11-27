@@ -2,10 +2,10 @@
 
 | Item | Detail |
 |---|---|
-| Version | 1.0 (Sprint 2–3, backend complete) |
-| Date | 25 November 2026 |
+| Version | 1.1 (Sprint 4, Tkinter GUI added) |
+| Date | 26 November 2026 |
 | Framework | `unittest` (Python standard library). The tests also run under `pytest`. |
-| Result | **124 tests, 124 passed** after fixing defects DEF-01 to DEF-03 |
+| Result | **142 tests, 142 passed** after fixing defects DEF-01 to DEF-04 |
 
 ## 1. How to run the tests
 
@@ -17,30 +17,35 @@ python -m unittest discover -s tests -t . -v
 
 In PyCharm, right-click the `tests` folder and choose **Run 'Python tests in tests'**. Take a screenshot of the green result for the report.
 
+The 15 GUI tests open hidden Tkinter windows, so they need a desktop (Windows, macOS or Linux with a display). On a computer without a display they are reported as **skipped**, not failed, and the other 127 tests still run.
+
 ## 2. Test strategy and coverage by level
 
 | Level | Folder | What is tested | Tests |
 |---|---|---|---|
 | **Class (unit)** | `tests/unit` | Each model, validator, money helper, repository, ID generator, observer, factory, calculator, builder and processor, in isolation | 69 |
-| **Component** | `tests/component` | Each service working with real in-memory repositories and the business rules BR-01 to BR-13 | 47 |
-| **Application** | `tests/application` | Complete user scenarios through `GreenRootsFacade`, exactly as the GUI will use it (lifecycle, Observer events, atomicity, cascade rules, demo data consistency) | 8 |
-| **Total** | | | **124** |
+| **Component** | `tests/component` | Each service working with real in-memory repositories and the business rules BR-01 to BR-13, plus the facade methods added for the GUI | 50 |
+| **Application** | `tests/application` | Complete user scenarios through `GreenRootsFacade`, exactly as the GUI uses it (lifecycle, Observer events, atomicity, cascade rules, demo data consistency) | 8 |
+| **GUI** | `tests/gui` | The Tkinter screens driven from code with the demo data: tabs, tables, forms, error messages, Observer refresh, filters, receipts | 15 |
+| **Total** | | | **142** |
 
 Design for testability:
 - **Fixed clock:** services receive a `today_provider`, and the tests inject a fixed date (25 Nov 2026), so date rules (BR-05, payment dates) give the same result on any day.
 - **Simulated processor:** `PaymentProcessor(decline_rate=1.0)` is injected to test declined payments without any bank.
 - **Fresh state:** `app_factory.build_application()` creates new in-memory repositories for every test, so tests never affect each other.
 - **Fictitious data:** tests use `example.com` emails and the Ofcom drama number range `07700 900xxx`.
+- **GUI without clicking:** message boxes are replaced with `unittest.mock` objects and forms are not made modal, so a test can fill in a form, press its Save button in code and check the result. Windows are hidden (`withdraw()`).
 
 ## 3. Defect log
 
-The three defects below were found while reviewing the code against the requirements. Each was first reproduced by a **failing regression test**, then fixed. All tests then passed.
+DEF-01 to DEF-03 were found while reviewing the code against the requirements. Each was first reproduced by a **failing regression test**, then fixed. DEF-04 was found in Sprint 4 the first time the GUI was run; it was fixed at once and two regression tests were added, which fail if the bug is put back (checked as mutant M7 below).
 
 | ID | Defect | How found | Cause | Fix | Regression test | Status |
 |---|---|---|---|---|---|---|
 | **DEF-01** | Multi-line announcement and site descriptions lost their line breaks. "Line one.\nLine two." was saved as "Line one. Line two." | Code review: the GUI will use a multi-line Text box for descriptions | `require_text()` always collapsed all whitespace, including newlines | Added a `multiline` option that keeps line breaks and tidies each line. Used for announcement, site and facility descriptions. | UT-69, CT-46 | Fixed |
 | **DEF-02** | An empty amount ("", " ", ".", "£") was converted to £0.00 instead of being rejected | Boundary-value review of `pounds_to_pence()` | An empty whole-pounds part defaulted to "0" | Empty input now raises `ValidationError("Amount is required…")` | UT-68 | Fixed |
 | **DEF-03** | Ending an allocation with a **future** end date freed the plot immediately, so it could be allocated twice | Review of BR-02 against `AllocationService.end()` | `end()` accepted any date on or after the start date | End dates after today are rejected; new business rule BR-13 | CT-47 | Fixed |
+| **DEF-04** | Opening the Reports screen crashed with "Site All was not found" | First run of the GUI (Sprint 4) | The filter option "All sites" was read as a site ID, because `id_from_choice()` takes the first word of a combobox entry | Options that are not records are now written in brackets, e.g. "(all sites)" and "(none)", and `id_from_choice()` returns no ID for them | GT-01, GT-14 | Fixed |
 
 The failing test run before the fixes reported `FAILED (failures=6, errors=1)` across the 4 new regression tests. The run after the fixes reported `OK` for all 124 tests.
 
@@ -56,13 +61,23 @@ To check that the tests detect real mistakes, five deliberate bugs ("mutants") w
 | BR-08 debt check removed from `remove_plot_holder` | Detected | AT-04 |
 | Occupied-plot check removed from `AllocationService.allocate` | **Not detected (equivalent mutant)** | `Plot.mark_occupied()` still raises `PlotUnavailableError` (UT-25), so behaviour is unchanged. This is **defence in depth**: the rule is enforced in both the service and the model. |
 
+**Sprint 4 (GUI):** the same check was repeated for the presentation layer.
+
+| Mutant (deliberate bug) | Result | Detected by |
+|---|---|---|
+| M6: `BaseView` no longer subscribes to the facade | Detected (5 failures) | GT-02, GT-04 and others |
+| M7: DEF-04 put back (only "(none)" treated as "no ID") | Detected (1 failure, 14 errors) | GT-01, and every GUI test because the Reports screen cannot open |
+| M8: a form stays open after a successful save | **Not detected at first** | No test checked that the form closes. GT-07 was strengthened (`assertFalse(dialog.winfo_exists())`) and the mutant is now detected. |
+
+M8 showed a real gap in the tests, which was closed. This is why the check is worth doing: a passing suite only proves something if it fails when the code is wrong.
+
 **Problem solved during this check:** the first attempt reported misleading results. Python reused stale `.pyc` bytecode, because a restored file had the same size and timestamp as the mutated version. The check was repeated after deleting `__pycache__` and using `python -B`.
 
 ## 5. Static checks
 
 - `pyflakes`: no unused imports, undefined names or unused variables.
 - `pycodestyle --max-line-length=120`: no style warnings.
-- Only modules allowed by the brief are imported: `abc` and `datetime` are pending tutor confirmation (DD-07); `enum`, `math`, `random` and `unittest` are listed in the brief.
+- Only modules allowed by the brief are imported: `abc` and `datetime` are pending tutor confirmation (DD-07); `enum`, `math`, `random`, `tkinter` and `unittest` (including `unittest.mock`) are listed in the brief.
 
 ## 6. Test catalogue
 
@@ -184,6 +199,9 @@ To check that the tests detect real mistakes, five deliberate bugs ("mutants") w
 | CT-45 | Component | `test_reports_and_announcements.test_site_summary` | FR-G6: a summary for one site. | FR-G6 | Pass |
 | CT-46 | Component | `test_reports_and_announcements.test_description_keeps_paragraphs` | DEF-01 regression: announcement descriptions keep their line breaks. | DEF-01 | Pass (failed before fix) |
 | CT-47 | Component | `test_allocation_service.test_end_date_cannot_be_in_the_future` | DEF-03 regression: a future end date is rejected and the plot stays occupied. | DEF-03 | Pass (failed before fix) |
+| CT-48 | Component | `test_facade_gui_support.test_today_uses_the_injected_clock` | facade.today() returns the same injected date the services use (GUI default dates). | – | Pass |
+| CT-49 | Component | `test_facade_gui_support.test_receipt_can_be_found_again_by_transaction` | A receipt can be shown again later from its payment's transaction reference (FR-F5). | FR-F5 | Pass |
+| CT-50 | Component | `test_facade_gui_support.test_get_announcement_by_id` | An announcement can be looked up by its ID; an unknown ID raises NotFoundError. | – | Pass |
 | AT-01 | Application | `test_end_to_end.test_full_lifecycle_from_site_to_receipt` | Site -> plot -> holder -> allocation -> charge -> instalments -> receipt -> reports. | – | Pass |
 | AT-02 | Application | `test_end_to_end.test_observers_are_told_about_changes` | Observer: each change notifies subscribers with the right event. | – | Pass |
 | AT-03 | Application | `test_end_to_end.test_failed_operations_do_not_notify_or_change_data` | A rejected request changes nothing and sends no event (NFR-02). | NFR-02 | Pass |
@@ -192,4 +210,18 @@ To check that the tests detect real mistakes, five deliberate bugs ("mutants") w
 | AT-06 | Application | `test_end_to_end.test_delete_allocation_only_before_payment` | A mistaken allocation can be deleted with its charge, but not after a payment. | – | Pass |
 | AT-07 | Application | `test_end_to_end.test_allocation_is_rolled_back_if_charge_creation_fails` | Atomicity: if the charge cannot be created, the allocation is undone. | – | Pass |
 | AT-08 | Application | `test_end_to_end.test_demo_data_is_consistent` | Demo data loads and every report agrees with the others. | – | Pass |
-
+| GT-01 | GUI | `test_gui.test_id_is_read_from_the_start_of_a_choice` | Combobox entries give their ID; bracketed options such as '(all sites)' give none (DEF-04). | DEF-04 | Pass (fails if the bug is put back) |
+| GT-02 | GUI | `test_gui.test_window_has_one_tab_per_screen_and_every_view_observes_the_facade` | Six screens are created and each one (plus the status bar) subscribes to the facade. | – | Pass |
+| GT-03 | GUI | `test_gui.test_screens_show_the_demo_data` | Every main table is filled from the facade. | – | Pass |
+| GT-04 | GUI | `test_gui.test_views_refresh_when_the_facade_reports_a_change` | Observer: a change made through the facade appears on screen without any refresh call. | – | Pass |
+| GT-05 | GUI | `test_gui.test_closing_the_window_unsubscribes_every_observer` | Destroyed views stop observing the facade (no leaks, no calls to dead widgets). | – | Pass |
+| GT-06 | GUI | `test_gui.test_unexpected_errors_show_a_message_instead_of_a_stack_trace` | NFR-01/NFR-02: an unexpected error in a callback is reported in a message box. | NFR-01, NFR-02 | Pass |
+| GT-07 | GUI | `test_gui.test_add_site_through_the_form` | Filling in and submitting the Add site form creates the site and closes the form. | – | Pass |
+| GT-08 | GUI | `test_gui.test_invalid_input_keeps_the_form_open_and_changes_nothing` | A validation error is shown and the form stays open so the user can correct it. | – | Pass |
+| GT-09 | GUI | `test_gui.test_allocate_plot_shows_the_new_charge` | Allocating through the form creates the allocation and reports its charge breakdown. | – | Pass |
+| GT-10 | GUI | `test_gui.test_business_rule_errors_are_shown_not_raised` | BR-04 refused in the GUI: a holder at the plot limit gets a message, nothing changes. | BR-04 | Pass |
+| GT-11 | GUI | `test_gui.test_removing_a_holder_with_a_plot_is_refused_with_a_message` | BR-08 through run_action: the error is shown and the holder is kept. | BR-08 | Pass |
+| GT-12 | GUI | `test_gui.test_record_payment_shows_a_receipt` | The payment form is pre-filled with the amount due; paying shows the receipt. | – | Pass |
+| GT-13 | GUI | `test_gui.test_plot_holder_search_and_membership_filter` | Search by text and filter by membership type. | – | Pass |
+| GT-14 | GUI | `test_gui.test_report_site_filter` | Occupancy report for all sites and for one site (regression test for DEF-04). | DEF-04 | Pass (fails if the bug is put back) |
+| GT-15 | GUI | `test_gui.test_selecting_a_site_shows_its_plots` | The plots tab follows the selected site. | – | Pass |

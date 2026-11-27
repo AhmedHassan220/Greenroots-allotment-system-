@@ -116,7 +116,7 @@ Because of limited availability later in the week, Sprints 2 and 3 were complete
 
 | Sprint | New dates | Goal |
 |---|---|---|
-| 4 – Management & UI | from 26 Nov | Tkinter interface with Observer wiring; screenshots |
+| 4 – Management & UI | 26 Nov ✅ | Tkinter interface with Observer wiring (done 26 Nov) |
 | 5 – Hardening | after Sprint 4 | Optional JSON/CSV export, UI testing, defect fixing, refactoring |
 | 6 – Release & report | 4–6 Dec | Report, evaluation, PDF, zip, `v1.0` tag |
 
