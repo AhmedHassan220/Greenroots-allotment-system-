@@ -3,6 +3,8 @@ business layer. It also acts as the GRASP Controller for rules that span
 several services, and as the Observer subject that tells the views to refresh.
 """
 
+from datetime import date
+
 from greenroots.common.errors import BusinessRuleError
 from greenroots.common.money import format_pence
 from greenroots.business.allocation_service import AllocationService
@@ -27,8 +29,9 @@ class GreenRootsFacade(Observable):
 
     def __init__(self, sites: SiteService, holders: PlotHolderService, allocations: AllocationService,
                  charges: ChargeService, payments: PaymentService, reports: ReportService,
-                 announcements: AnnouncementService) -> None:
+                 announcements: AnnouncementService, today_provider=date.today) -> None:
         super().__init__()
+        self._today = today_provider  # the same injected clock as the services, so the GUI's default dates match
         self.sites = sites
         self.holders = holders
         self.allocations = allocations
@@ -36,6 +39,10 @@ class GreenRootsFacade(Observable):
         self.payments = payments
         self.reports = reports
         self.announcements = announcements
+
+    def today(self) -> date:
+        """Today's date from the injected clock (used by the GUI for default dates)."""
+        return self._today()
 
     # ============================================================ managers
     def add_site_manager(self, full_name, email, phone):
@@ -236,6 +243,10 @@ class GreenRootsFacade(Observable):
     def get_receipt(self, receipt_number):
         return self.payments.get_receipt(receipt_number)
 
+    def receipt_for_transaction(self, transaction_ref):
+        """The receipt issued for a payment, so it can be shown again later (FR-F5)."""
+        return self.payments.receipt_for_transaction(transaction_ref)
+
     # ============================================================= reports
     def system_overview(self):
         return self.reports.system_overview()
@@ -269,6 +280,9 @@ class GreenRootsFacade(Observable):
         announcement = self.announcements.update(announcement_id, title, description, category, publication_date)
         self.notify(ANNOUNCEMENTS_CHANGED)
         return announcement
+
+    def get_announcement(self, announcement_id):
+        return self.announcements.get(announcement_id)
 
     def remove_announcement(self, announcement_id):
         announcement = self.announcements.remove(announcement_id)

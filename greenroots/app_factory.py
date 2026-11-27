@@ -38,4 +38,5 @@ def build_application(rates: ChargeRates | None = None, processor: PaymentProces
     payments = PaymentService(charges, receipts_repo, ids, processor, today_provider)
     announcements = AnnouncementService(announcements_repo, sites, ids, today_provider)
     reports = ReportService(sites, holders, allocations, charges, payments, announcements)
-    return GreenRootsFacade(sites, holders, allocations, charges, payments, reports, announcements)
+    return GreenRootsFacade(sites, holders, allocations, charges, payments, reports, announcements,
+                            today_provider)
