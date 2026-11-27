@@ -3,8 +3,8 @@
 | Item | Detail |
 |---|---|
 | Module | CPS7002 Software Design and Development – Assessment 2 |
-| Version | 1.1 (Sprint 2–3 – refinements made during implementation) |
-| Date | 24 November 2026 (v1.0), 25 November 2026 (v1.1) |
+| Version | 1.2 (Sprint 4 – presentation layer) |
+| Date | 24 November 2026 (v1.0), 25 November 2026 (v1.1), 26 November 2026 (v1.2) |
 | Inputs | [Requirements analysis](../requirements/requirements_analysis.md), [Project plan](../planning/project_plan.md) |
 | Diagrams | [docs/diagrams](../diagrams/README.md) |
 
@@ -206,3 +206,42 @@ The class diagrams were updated to **v1.1** to match the code. These changes cam
 | DD-09 | Rules are enforced in **both** the model and the service (e.g. `Plot.mark_occupied()` and `AllocationService.allocate()` both block occupied plots) | Defence in depth: the mutation check showed the model still protects the rule if a service check is removed. |
 | DD-10 | Ended allocations remain the holder's responsibility for unpaid charges; a holder with debt cannot be removed (BR-08) | Debts must not disappear with records. |
 | DD-11 | Limitation accepted: a transferred allocation keeps its original charge (it is not recalculated for the new plot size) | KISS for this release. It is recorded as a future improvement for the evaluation. |
+
+---
+
+## 12. Presentation Layer Design (Sprint 4)
+
+The Tkinter interface is one main window with a tab for each area of the brief. Every screen is a subclass of the abstract `BaseView` and talks **only** to `GreenRootsFacade`, so the dependency rule of §3 holds: no view imports a service or a repository, and no view contains a business rule. When the facade refuses a request it raises a `GreenRootsError`, and the view shows the message.
+
+### 12.1 Screens and requirements
+
+| Tab (class) | Brief req. | What the user can do | Main facade calls |
+|---|---|---|---|
+| Sites & Plots (`SitesView`) | (a), (b) | Add, edit and remove sites; assign a manager; add, edit, take out of use and remove plots; filter plots by status; manage facilities and site managers | `add_site`, `assign_site_manager`, `add_plot`, `set_plot_available`, `add_facility`, `occupancy_report` |
+| Plot Holders (`PlotHoldersView`) | (c) | Register standard or concessionary members; search and filter; edit; remove; view a holder's details and allocations | `register_plot_holder`, `search_plot_holders`, `remove_plot_holder`, `plot_holder_report` |
+| Allocations (`AllocationsView`) | (d) | Allocate an available plot (the new charge is shown), change the start date, transfer, end, or delete a mistaken allocation | `allocate_plot`, `change_allocation_date`, `transfer_allocation`, `end_allocation`, `delete_allocation` |
+| Charges & Payments (`PaymentsView`) | (e), (f) | See every charge and its breakdown; choose a payment plan; take a payment (pre-filled with the amount due); view receipts | `set_payment_plan`, `record_payment`, `receipt_for_transaction` |
+| Reports (`ReportsView`) | (g) | Overview figures, occupancy, outstanding balances, payment history, charges and a site summary, with site or holder filters | `system_overview`, `occupancy_report`, `outstanding_balances`, `payment_history`, `charges_report`, `site_summary` |
+| Announcements (`AnnouncementsView`) | (h) | Publish, edit and remove notices; filter by site and category; read the full text | `publish_announcement`, `update_announcement`, `remove_announcement` |
+
+A status bar under the tabs always shows the headline figures (sites, plots, occupancy, plot holders, money outstanding).
+
+### 12.2 Design decisions for the GUI
+
+| ID | Decision | Reason |
+|---|---|---|
+| R-10 | `BaseView` **wraps** a `ttk.Frame` (composition) instead of inheriting from it | Every Tk widget already has an `update()` method. The Observer's `update(event)` would hide it and could break Tk. Composition avoids the name clash. |
+| R-11 | The `BaseView` constructor is a **Template Method**: create the frame → `build()` → subscribe to the facade → `refresh()` | Every screen is set up the same way and only fills in two hooks (DRY, Open/Closed). |
+| R-12 | **Observer:** each view lists the facade events it cares about (`events`) and refreshes itself when one arrives. The status bar subscribes a plain function. | Screens are always up to date without polling, and a change on one tab (e.g. a payment) appears on every other tab. `Observable` accepts any callable, so the subject does not know its observers' classes (loose coupling). |
+| R-13 | One reusable **`FormDialog`** built from `Field` descriptions; if the facade raises an error, the message is shown and the form **stays open** | All 19 forms share one class (DRY). Users correct a mistake without retyping everything (NFR-01). |
+| R-14 | `run_action()` in `BaseView` catches `GreenRootsError` for actions without a form; `MainWindow` also sets `report_callback_exception` | Business errors become friendly messages, and any unexpected error is shown in a message box instead of a stack trace (NFR-01, NFR-02). |
+| R-15 | The facade gained `today()`, `receipt_for_transaction()` and `get_announcement()` | Views may only use the facade, so missing queries were added there. `today()` uses the same injected clock as the services, so default dates in forms agree with the rules, also in tests. |
+| R-16 | Combobox entries start with the record ID (`"H-0001  Amira Khan"`); options that are not records are written in brackets (`"(none)"`, `"(all sites)"`) | The ID is read back without searching by name, which would fail for two people with the same name. The bracket rule fixed defect DEF-04. |
+| R-17 | The `ttk` "clam" theme with one green accent colour | It looks the same on Windows, macOS and Linux, so the screenshots in the report match what the marker sees. |
+| R-18 | `main.py` now opens the GUI with the demonstration data; the console demonstration moved to `console_demo.py` | The GUI is the main interface (FR-I4). The console script still shows the business layer working without any GUI. |
+
+### 12.3 Limitations recorded for the evaluation
+
+- Tables cannot yet be sorted by clicking a column heading.
+- Dates are typed as `YYYY-MM-DD`. The standard library has no date-picker widget, and the brief limits the libraries that may be used. The hint under each date field shows the format, and invalid dates are rejected with a clear message.
+- Optional features planned for Sprint 5: JSON/CSV export (user-initiated, FR-I3) and a matplotlib occupancy chart.

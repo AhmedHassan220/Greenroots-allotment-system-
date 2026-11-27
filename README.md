@@ -4,11 +4,11 @@ An object-oriented Python application for **GreenRoots Community Association**. 
 
 > **Module:** CPS7002 Software Design and Development – Assessment 2
 > **Author:** Ahmed Hassan
-> **Status:** 🟡 Sprints 2–3 complete. The backend is fully implemented and tested (124 automated tests passing). Next: the Tkinter GUI (Sprint 4).
+> **Status:** 🟢 Sprint 4 complete. The Tkinter GUI is working on top of the tested backend (142 automated tests passing). Next: Sprint 5 (optional JSON/CSV export, more UI testing, refactoring).
 
 ---
 
-## Features (planned)
+## Features
 
 | Area | Capabilities |
 |---|---|
@@ -36,7 +36,8 @@ All data is stored as objects in **in-memory Python collections** (no database),
 
 ```
 greenroots-allotment-system/
-├── main.py                    # application entry point
+├── main.py                    # application entry point (opens the GUI)
+├── console_demo.py            # console demonstration of the business layer
 ├── greenroots/
 │   ├── app_factory.py         # composition root: wires repositories -> services -> facade
 │   ├── demo_data.py           # fictitious demonstration data
@@ -44,11 +45,12 @@ greenroots-allotment-system/
 │   ├── models/                # domain classes
 │   ├── data_access/           # in-memory repositories and ID generator
 │   ├── business/              # services, facade, factory, builder, observer, charge rules
-│   └── presentation/          # Tkinter user interface (Sprint 4)
+│   └── presentation/          # Tkinter GUI: main window, BaseView, one view per tab, shared widgets
 ├── tests/
 │   ├── unit/                  # class-level tests
 │   ├── component/             # service + repository tests
-│   └── application/           # end-to-end scenarios
+│   ├── application/           # end-to-end scenarios
+│   └── gui/                   # Tkinter screens driven from code
 └── docs/
     ├── requirements/          # requirements analysis
     ├── planning/              # project plan, risk register, progress log
@@ -69,7 +71,24 @@ greenroots-allotment-system/
 ```bash
 python main.py
 ```
-Until the GUI is added in Sprint 4, `main.py` runs a **console demonstration**. It loads fictitious demo data and prints system and site summaries and outstanding balances. It also shows a rejected double allocation and a receipt.
+This opens the **Tkinter GUI** with fictitious demonstration data (3 sites, 12 plots, 6 plot holders, payments and announcements), so every screen has something to show. All data is kept in memory and is lost when the window closes.
+
+| Tab | What you can do |
+|---|---|
+| Sites & Plots | Sites, plots (with status filter), shared facilities and site managers |
+| Plot Holders | Register standard or concessionary members, search, edit, remove, view details |
+| Allocations | Allocate a plot (the annual charge is created and shown), change date, transfer, end |
+| Charges & Payments | Charge breakdowns, payment plans (1–4 payments), take payments, view receipts |
+| Reports | Overview, occupancy, outstanding balances, payment history, charges, site summary |
+| Announcements | Publish, edit and remove site notices, filter by site and category |
+
+Invalid input or a broken business rule (for example allocating an occupied plot) is never a crash: a message explains what to change.
+
+To see the business layer working without the GUI, run the console demonstration:
+
+```bash
+python console_demo.py
+```
 
 ## Running the Tests
 
@@ -78,7 +97,7 @@ python -m unittest discover -s tests -t . -v
 # or
 pytest -v
 ```
-Results, the defect log and the full test catalogue are in [`docs/testing/test_report.md`](docs/testing/test_report.md).
+142 tests: 69 class (unit), 50 component, 8 application and 15 GUI tests. The GUI tests open hidden windows; on a computer without a display they are skipped. Results, the defect log and the full test catalogue are in [`docs/testing/test_report.md`](docs/testing/test_report.md).
 
 ## Development Process
 

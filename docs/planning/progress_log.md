@@ -111,3 +111,38 @@ A daily development log, used in place of the Scrum daily stand-up. It records w
 
 **Next (Sprint 4)**
 - Tkinter GUI: main window and views for sites and plots, holders, allocations, payments and receipts, reports and announcements. Views subscribe to the facade (Observer). Take screenshots for the report.
+
+### Sprint 2–3 review and retrospective
+- **Goal met:** the whole backend works and is tested, two days ahead of the original plan.
+- **Went well:** writing a failing regression test before each fix made the defects easy to prove and to close.
+- **To improve:** keep each day's push small and regular, so the history shows steady progress.
+
+---
+
+## Sprint 4 – Tkinter user interface
+
+### Thursday 26 November 2026
+
+**Done**
+- `greenroots/presentation`: `MainWindow` (header, six tabs, status bar, menu), abstract `BaseView`, shared widgets (`DataTable`, `FormDialog` with `Field`, `TextDialog`) and six screens: Sites & Plots, Plot Holders, Allocations, Charges & Payments, Reports, Announcements.
+- Observer wiring: every view subscribes to the facade and refreshes itself when a relevant event arrives. The status bar is a function observer.
+- Error handling in the GUI: business errors are shown as messages and forms stay open for correction; unexpected errors are shown in a message box instead of a stack trace (NFR-01, NFR-02).
+- Facade: `today()`, `receipt_for_transaction()` and `get_announcement()` added so the views never reach past the facade.
+- `main.py` now opens the GUI with the demo data; the console demonstration moved to `console_demo.py`.
+- **142 automated tests** (18 new: 3 component, 15 GUI), all passing. The GUI tests drive the screens from code with mocked message boxes, and are skipped on a computer without a display.
+- Design document v1.2 (§12 presentation layer), architecture class diagram v1.2, test report v1.1.
+
+**Defect found and fixed**
+- DEF-04: the Reports screen crashed on the first run because the filter option "All sites" was read as a site ID. Options that are not records are now written in brackets ("(all sites)"), and two regression tests were added.
+
+**Test effectiveness**
+- Repeated the mutation check for the GUI. Three deliberate bugs were introduced. Two were caught. The third (a form that stays open after saving) was not caught at first, so the add-site test was strengthened and now catches it.
+
+**Decisions**
+- `BaseView` wraps a `ttk.Frame` instead of inheriting from it, because Tk widgets already have an `update()` method that the Observer's `update(event)` would hide (R-10).
+- Dates are typed as YYYY-MM-DD with a hint, because the standard library has no date picker and the brief limits the libraries that may be used.
+
+**Next (Sprint 5)**
+- Optional JSON/CSV export (user-initiated), a matplotlib occupancy chart, further UI testing, small refactors and defect fixing.
+- Take screenshots of each screen on Windows for the report.
+
