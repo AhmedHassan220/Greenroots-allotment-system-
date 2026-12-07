@@ -29,3 +29,6 @@ exports/
 
 # Office temporary files
 ~$*
+
+# Files written by tests (deleted automatically after each test)
+tests/_test_output/

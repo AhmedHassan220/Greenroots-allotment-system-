@@ -3,8 +3,8 @@
 | Item | Detail |
 |---|---|
 | Module | CPS7002 Software Design and Development – Assessment 2 |
-| Document version | 1.2 (Sprint 2–3 – BR-09/BR-10 clarified, BR-13 added, charge rules confirmed) |
-| Date | 23 Nov 2026 (v1.0), 24 Nov 2026 (v1.1), 25 Nov 2026 (v1.2) |
+| Document version | 1.3 (Sprint 6 – traceability updated to the simplified design) |
+| Date | 23 Nov 2026 (v1.0), 24 Nov 2026 (v1.1), 25 Nov 2026 (v1.2), 1 Dec 2026 (v1.3) |
 | Status | Baseline, to be refined in later sprints |
 
 ---
@@ -166,7 +166,7 @@ The requirement letters (a)–(i) follow the order of the sections in the assess
 
 Example: a 250 m² plot held by a concessionary member costs (250 × £0.40 × 50%) + £15.00 = **£65.00** per year.
 
-The rates are illustrative and held in one configurable place (`ChargeRates`). They can change without modifying the calculation code (Open/Closed Principle). Fractions of a penny are rounded half up.
+The rates are illustrative and held in one configurable place (`ChargeCalculator`). They can change without modifying the calculation code (Open/Closed Principle). Fractions of a penny are rounded half up.
 
 ---
 
@@ -227,16 +227,16 @@ The rates are illustrative and held in one configurable place (`ChargeRates`). T
 
 ---
 
-## 11. Traceability (updated in Sprint 1; the tests column is completed as tests are written)
+## 11. Traceability (updated in Sprint 6 with the final test IDs)
 
-| Brief req. | Functional req. | Design classes (see [design document §8](../design/design_document.md)) | Tests |
+| Brief req. | Functional req. | Design classes (see [design document §8](../design/design_document.md)) | Tests ([test report](../testing/test_report.md)) |
 |---|---|---|---|
-| (a) | FR-A1–A5 | `AllotmentSite`, `Facility`, `SiteManager`, `SiteService` | Sprint 2 |
-| (b) | FR-B1–B4 | `Plot`, `PlotStatus`, `SiteService` | Sprint 2 |
-| (c) | FR-C1–C4 | `PlotHolder`, `StandardMember`, `ConcessionaryMember`, `PlotHolderFactory`, `PlotHolderService` | Sprint 2 |
-| (d) | FR-D1–D5 | `Allocation`, `AllocationService` | Sprint 2 |
-| (e) | FR-E1–E4 | `MaintenanceCharge`, `ChargeBreakdown`, `ChargeCalculator`, `ChargeRates`, `ChargeService` | Sprint 3 |
-| (f) | FR-F1–F5 | `Payment`, `PaymentPlan`, `OneOffPlan`, `InstalmentPlan`, `PaymentProcessor`, `Receipt`, `ReceiptBuilder`, `PaymentService` | Sprint 3 |
-| (g) | FR-G1–G6 | `ReportService`, `ReportsView` | Sprint 4 |
-| (h) | FR-H1–H3 | `Announcement`, `AnnouncementService`, `AnnouncementsView` | Sprint 4 |
-| (i) | FR-I1–I4 | Layered packages, `InMemoryRepository`, `IdGenerator`, `DataExporter`, `GreenRootsFacade` | Sprint 5 |
+| (a) | FR-A1–A5 | `AllotmentSite`, `Facility`, `SiteManager`, `SiteService` | CT-01, CT-03, CT-04, GT-06 |
+| (b) | FR-B1–B4 | `Plot`, `PlotStatus`, `SiteService` | UT-11, UT-12, CT-02, GT-07 |
+| (c) | FR-C1–C4 | `PlotHolder`, `StandardMember`, `ConcessionaryMember`, `PlotHolderFactory`, `PlotHolderService` | UT-08–UT-10, UT-21, CT-05, CT-06, AT-03 |
+| (d) | FR-D1–D5 | `Allocation`, `AllocationService` | CT-07–CT-14, AT-05, AT-06, GT-08 |
+| (e) | FR-E1–E4 | `MaintenanceCharge`, `ChargeBreakdown`, `ChargeCalculator`, `ChargeService` | UT-14, UT-17, UT-22, CT-15 |
+| (f) | FR-F1–F5 | `Payment`, `PaymentPlan`, `PaymentProcessor`, `Receipt`, `PaymentService` | UT-15, UT-16, UT-18, UT-23, CT-16–CT-20, GT-09 |
+| (g) | FR-G1–G6 | `ReportService`, `ReportsView` | CT-23–CT-25, AT-07, GT-10 |
+| (h) | FR-H1–H3 | `Announcement`, `AnnouncementService`, `AnnouncementsView` | CT-21, CT-22, AT-04 |
+| (i) | FR-I1–I4 | Layered packages, `InMemoryRepository`, `IdGenerator`, `DataExporter` (CSV export only, DD-12), `GreenRootsFacade` | UT-19, UT-24, UT-25, CT-26, CT-27, GT-11 |
