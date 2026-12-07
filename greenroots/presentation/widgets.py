@@ -1,19 +1,14 @@
-"""Reusable Tkinter widgets shared by every screen (DRY).
+"""Reusable widgets shared by every screen (DRY): DataTable, Field, FormDialog, TextDialog, toolbar.
 
-* ``DataTable``  - a scrollable ``ttk.Treeview`` used for every list of records.
-* ``Field`` and ``FormDialog`` - a modal form built from a list of field definitions.
-* ``TextDialog`` - a read-only window for receipts, breakdowns and summaries.
-* ``toolbar`` - a row of buttons.
-
-Combobox entries always start with the record's ID (e.g. ``"H-0001  Amira Khan"``),
-so ``id_from_choice`` can recover the ID without searching by name. Options that are
-not records are written in brackets, e.g. ``"(none)"`` or ``"(all sites)"``.
+Combobox entries start with the record ID (e.g. "H-0001  Bilal Ahmed"), so id_from_choice() can read it back.
+Options that are not records are written in brackets, e.g. "(none)" or "(all sites)".
 """
 
 import tkinter as tk
 from tkinter import messagebox, ttk
 
 from greenroots.common.errors import GreenRootsError, ValidationError
+from greenroots.presentation.theme import BEIGE, STRIPE
 
 PAD = 6
 NONE_CHOICE = "(none)"
@@ -71,7 +66,7 @@ class DataTable(ttk.Frame):
         scroll.grid(row=0, column=1, sticky="ns")
         self.columnconfigure(0, weight=1)
         self.rowconfigure(0, weight=1)
-        self.tree.tag_configure("odd", background="#f3f7f3")
+        self.tree.tag_configure("odd", background=STRIPE)
         if on_select is not None:
             self.tree.bind("<<TreeviewSelect>>", lambda _event: on_select())
         if on_double_click is not None:
@@ -126,16 +121,13 @@ class Field:
 
 
 class FormDialog(tk.Toplevel):
-    """A modal form.
-
-    ``on_submit(values)`` performs the action through the facade. If it raises a
-    ``GreenRootsError`` the message is shown and the form stays open, so the user
-    can correct the input without typing everything again (NFR-01, NFR-02).
+    """A modal form. ``on_submit(values)`` calls the facade; if it raises a GreenRootsError
+    the message is shown and the form stays open so the user can correct it.
     ``on_success(result)`` runs after the form has closed.
     """
 
     def __init__(self, parent, title: str, fields, on_submit, on_success=None, submit_text: str = "Save") -> None:
-        super().__init__(parent)
+        super().__init__(parent, background=BEIGE)
         self.title(title)
         self.transient(parent.winfo_toplevel())
         self.resizable(False, False)
@@ -160,7 +152,7 @@ class FormDialog(tk.Toplevel):
 
         buttons = ttk.Frame(body)
         buttons.grid(row=len(fields) * 2, column=0, columnspan=2, sticky="e", pady=(12, 0))
-        ttk.Button(buttons, text="Cancel", command=self.destroy).pack(side="right")
+        ttk.Button(buttons, text="Cancel", style="Secondary.TButton", command=self.destroy).pack(side="right")
         ttk.Button(buttons, text=submit_text, style="Accent.TButton",
                    command=self.submit).pack(side="right", padx=(0, PAD))
 
@@ -229,7 +221,7 @@ class TextDialog(tk.Toplevel):
     """A read-only text window (receipts, charge breakdowns, holder details)."""
 
     def __init__(self, parent, title: str, text: str, width: int = 64, height: int = 26) -> None:
-        super().__init__(parent)
+        super().__init__(parent, background=BEIGE)
         self.title(title)
         self.transient(parent.winfo_toplevel())
         frame = ttk.Frame(self, padding=12)
@@ -246,7 +238,7 @@ class TextDialog(tk.Toplevel):
         frame.rowconfigure(0, weight=1)
         buttons = ttk.Frame(frame)
         buttons.grid(row=1, column=0, columnspan=2, sticky="e", pady=(PAD * 2, 0))
-        ttk.Button(buttons, text="Close", command=self.destroy).pack(side="right")
+        ttk.Button(buttons, text="Close", style="Secondary.TButton", command=self.destroy).pack(side="right")
         ttk.Button(buttons, text="Copy text", command=self.copy).pack(side="right", padx=(0, PAD))
         self.bind("<Escape>", lambda _event: self.destroy())
 

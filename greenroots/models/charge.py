@@ -5,7 +5,7 @@ from greenroots.common.money import format_pence
 from greenroots.common.validators import require_int_in_range, require_text
 from greenroots.models.allocation import Allocation
 from greenroots.models.enums import ChargeStatus
-from greenroots.models.payment import OneOffPlan, Payment, PaymentPlan
+from greenroots.models.payment import Payment, PaymentPlan
 
 
 class ChargeBreakdown:
@@ -63,7 +63,7 @@ class MaintenanceCharge:
         self._allocation = allocation
         self._charge_year = require_int_in_range(charge_year, "Charge year", 2000, 2100)
         self._breakdown = breakdown
-        self._payment_plan: PaymentPlan = payment_plan if payment_plan is not None else OneOffPlan()
+        self._payment_plan: PaymentPlan = payment_plan if payment_plan is not None else PaymentPlan(1)
         self._payments: list[Payment] = []
 
     @property

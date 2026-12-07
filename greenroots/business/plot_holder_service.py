@@ -12,10 +12,9 @@ from greenroots.models.plot_holder import ConcessionaryMember, PlotHolder
 class PlotHolderService:
     """Registers, finds, updates and removes plot holders."""
 
-    def __init__(self, holders: InMemoryRepository, ids: IdGenerator, factory=PlotHolderFactory) -> None:
+    def __init__(self, holders: InMemoryRepository, ids: IdGenerator) -> None:
         self._holders = holders
         self._ids = ids
-        self._factory = factory
 
     def _check_unique_email(self, email: str, ignore_id: str | None = None) -> None:
         clean = require_email(email)
@@ -25,8 +24,8 @@ class PlotHolderService:
     def register(self, membership_type, full_name: str, email: str, phone: str, address: str,
                  concession_reason: str = "") -> PlotHolder:
         self._check_unique_email(email)
-        holder = self._factory.create(membership_type, self._ids.next_id("H"), full_name, email, phone,
-                                      address, concession_reason)
+        holder = PlotHolderFactory.create(membership_type, self._ids.next_id("H"), full_name, email,
+                                          phone, address, concession_reason)
         self._holders.add(holder.person_id, holder)
         return holder
 

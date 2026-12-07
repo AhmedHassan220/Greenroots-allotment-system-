@@ -8,9 +8,9 @@ from greenroots.common.validators import parse_enum, require_date
 from greenroots.data_access.id_generator import IdGenerator
 from greenroots.data_access.repository import InMemoryRepository
 from greenroots.business.charge_service import ChargeService
-from greenroots.business.receipts import ReceiptBuilder
 from greenroots.models.enums import PaymentMethod
-from greenroots.models.payment import InstalmentPlan, OneOffPlan, Payment, PaymentPlan, Receipt
+from greenroots.common.money import format_pence
+from greenroots.models.payment import Payment, PaymentPlan, Receipt
 
 
 class PaymentProcessor:
@@ -46,14 +46,10 @@ class PaymentService:
         self._processor = processor if processor is not None else PaymentProcessor()
         self._today = today_provider
 
-    @staticmethod
-    def make_plan(instalments: int) -> PaymentPlan:
-        """1 -> one-off payment, 2 to 4 -> instalment plan (BR-10)."""
-        return OneOffPlan() if str(instalments).strip() == "1" else InstalmentPlan(instalments)
-
     def set_plan(self, charge_id: str, instalments: int):
+        """1 = pay in full, 2 to 4 = instalments (BR-10)."""
         charge = self._charges.get(charge_id)
-        charge.set_payment_plan(self.make_plan(instalments))
+        charge.set_payment_plan(PaymentPlan(instalments))
         return charge
 
     def record_payment(self, charge_id: str, method, amount_pence: int | None = None,
@@ -79,14 +75,29 @@ class PaymentService:
         payment = Payment(self._ids.next_id("TXN", 6), charge.charge_id, amount, when, pay_method,
                           charge.next_instalment_number())
         charge.add_payment(payment)
-        receipt = (ReceiptBuilder(self._ids.next_id("RC"))
-                   .for_payment(payment)
-                   .with_charge(charge)
-                   .with_holder(charge.allocation.plot_holder)
-                   .issued_on(self._today())
-                   .build())
+        receipt = Receipt(self._ids.next_id("RC"), payment, self._today(), self._receipt_lines(charge, payment))
         self._receipts.add(receipt.receipt_number, receipt)
         return receipt
+
+    @staticmethod
+    def _receipt_lines(charge, payment: Payment) -> list[str]:
+        """The body of a receipt: who paid, for what, and the balance afterwards."""
+        holder, plot = charge.allocation.plot_holder, charge.allocation.plot
+        return [f"Plot holder:  {holder.full_name} ({holder.person_id})",
+                f"Membership:   {holder.membership_label()}",
+                f"Plot:         {plot.plot_id} - {plot.location}",
+                f"Charge:       {charge.charge_id} ({charge.charge_year} maintenance)",
+                f"Arrangement:  {charge.payment_plan.describe()}",
+                "-" * 46,
+                f"Transaction:  {payment.transaction_ref}",
+                f"Date paid:    {payment.payment_date.isoformat()}",
+                f"Method:       {payment.method.value}",
+                f"Instalment:   {payment.instalment_number}",
+                f"AMOUNT PAID:  {format_pence(payment.amount_pence)}",
+                f"Total charge: {format_pence(charge.total_pence())}",
+                f"Paid to date: {format_pence(charge.paid_pence())}",
+                f"Outstanding:  {format_pence(charge.outstanding_pence())}",
+                f"Status:       {charge.status().value}"]
 
     def get_receipt(self, receipt_number: str) -> Receipt:
         return self._receipts.get(receipt_number)

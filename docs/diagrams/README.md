@@ -1,6 +1,6 @@
 # UML Diagrams
 
-Versions: v1.0 (Sprint 1, 24 Nov) is the original design. v1.1 (Sprint 2–3, 25 Nov) updates both class diagrams to match the implemented code, including the new `common` package (see design document §11). v1.2 (Sprint 4, 26 Nov) updates the presentation layer of the architecture diagram to match the Tkinter code (`BaseView` wraps a `ttk.Frame`, see design document §12).
+Versions: v1.0 (Sprint 1, 24 Nov) is the original design. v1.1 (Sprint 2–3, 25 Nov) updates both class diagrams to match the implemented code, including the new `common` package (see design document §11). v1.2 (Sprint 4, 26 Nov) updates the presentation layer of the architecture diagram to match the Tkinter code (`BaseView` wraps a `ttk.Frame`, see design document §12). v1.3 (Sprint 5, 27 Nov) adds `DataExporter` as implemented, `DataExportError`, `ReportService.snapshot()` and the facade's export methods (§13). v1.4 (Sprint 6, 1 Dec) shows the simplified design: one `PaymentPlan` class, no `ReceiptBuilder` or `ChargeRates`, a simpler `PlotHolderFactory` and CSV-only export (design document §15). The domain class diagram is v1.2 for the same change.
 
 Every diagram has an editable **draw.io source** (`.drawio`, which you can open at [app.diagrams.net](https://app.diagrams.net) or in draw.io Desktop) and a **PNG export** for the report.
 

@@ -146,3 +146,73 @@ A daily development log, used in place of the Scrum daily stand-up. It records w
 - Optional JSON/CSV export (user-initiated), a matplotlib occupancy chart, further UI testing, small refactors and defect fixing.
 - Take screenshots of each screen on Windows for the report.
 
+### Sprint 4 review and retrospective
+- **Goal met:** all six screens work on top of the facade, with no business rule in the GUI.
+- **Went well:** running the GUI early found DEF-04 at once; the shared `FormDialog` and `DataTable` kept every screen short.
+- **To improve:** the mutation check found an untested behaviour (M8). Check the "after" state of every action, not only the result.
+
+---
+
+## Sprint 5 – Hardening and optional features
+
+### Friday 27 November 2026
+
+**Done**
+- `DataExporter` (data access layer) and `DataExportError`; `ReportService.snapshot()`; facade methods `export_all_json()` and `export_report_csv()` (FR-I3).
+- File menu: **Export all data (JSON)** and **Export report (CSV)** for occupancy, outstanding balances, payment history and charges. A personal-data warning is shown first, and files go to the Git-ignored `exports/` folder by default.
+- **Charts** tab in Reports (matplotlib, optional): plots by status and charges paid vs outstanding for each site, redrawn by the Observer.
+- **Sortable tables:** click a column heading to sort; money and percentages sort by value.
+- **154 automated tests** (12 new: 4 class, 4 component, 4 GUI), all passing.
+- Mutation check for the new code: 4 deliberate bugs, all detected after one test was strengthened (M12).
+- Design document v1.3 (§13), architecture class diagram v1.3, test report v1.2.
+
+**Decisions**
+- Import is not implemented (DD-12, YAGNI). Export only, because the brief makes both optional.
+- matplotlib is optional: without it the program still starts and the Charts tab explains how to install it (R-24).
+- `tempfile` is not an allowed module, so the export tests use their own folder (`tests/_test_output/`) and delete it afterwards.
+
+**Problems solved**
+- UT-72 at first missed file errors raised by `open()`, because the test path failed earlier, while creating the folder. A second case (the target is an existing folder) now covers it.
+
+**Next (Sprint 6 – report)**
+- Take screenshots of every screen on Windows. Write the 3000-word report (design, methodology, implementation, testing, evaluation). Tag `v1.0`.
+
+### Sprint 5 review and retrospective
+- **Goal met:** export, charts and sorting work, and the software is feature-complete.
+- **Feedback after the review:** (1) change the look of the interface (colours light blue, green, black, beige and zinc; centred header; new button style); (2) the code is more complex than the brief needs and should be simplified without losing any required feature. Both were added to Sprint 6.
+- The Sprint 5 work was not pushed on its own; it was pushed on 1 Dec together with the Sprint 6 changes.
+
+---
+
+## Sprint 6 – Simplify, restyle, release and report
+
+### Tuesday 1 December 2026
+
+**Done – new visual theme**
+- Black header with the title centred and a green stripe, beige background, zinc tabs and table headings, flat light blue action buttons with navy text (the first version used a darker blue; changed to light blue on request), green confirm buttons and zinc secondary buttons (design document §14).
+- `presentation/theme.py` now holds every colour and style (R-28); `main_window.py` only builds the layout.
+
+**Done – simplified design (KISS, design document §15)**
+- `PaymentPlan` is one class (1 = pay in full, 2–4 = instalments) instead of an abstract class with two subclasses.
+- `ReceiptBuilder` removed: `PaymentService` builds the receipt text in one method.
+- `ChargeRates` merged into `ChargeCalculator`; `PlotHolderFactory` is a simple if/else.
+- Optional extras removed: JSON export, matplotlib charts and table sorting. **CSV export of reports is kept.** matplotlib is no longer needed.
+- Long comments shortened. No required feature was removed and every GUI screen is the same.
+- Test suite reduced from 155 to **70 focused tests** (25 class, 27 component, 7 application, 11 GUI), all passing. A test for BR-01 (unavailable plot) and BR-03 (unregistered holder) was added back so every business rule is still covered.
+- Mutation check repeated on the simplified code: 14 deliberate bugs, 13 detected, 1 equivalent mutant (test report §5).
+- Class diagrams updated (architecture v1.4, domain v1.2); requirements traceability now lists the final test IDs.
+
+**Problems solved**
+- With the new colours, the text of read-only comboboxes was drawn white on white when the field had focus (seen in a screenshot of the payment form). Fixed in the theme (R-30).
+
+**Reflection**
+- The simplification removed code that had been written only a few days earlier. In hindsight the Builder and the plan subclasses were not needed for this brief; designing for the actual requirements first (YAGNI) would have saved that work. The tests made the change safe: the same business rules passed before and after.
+
+**Next**
+- Screenshots of every screen on Windows for the report; report draft (3 Dec); final report, `v1.0` tag and submission zip (5 Dec).
+
+### Monday 7 December 2026
+
+**Done – new demo names**
+- The starting data in `demo_data.py` now uses new sample people: site managers Ahmad (Riverside Allotments and Meadow Lane Plots) and Ahmad Hassan (Oakfield Community Gardens), and plot holders Bilal Ahmed, Usman Ali, Fatima Noor, Hamza Sheikh, Ayesha Siddiqui and Zain Malik. Sites, plots, allocations and payments are unchanged; Meadow Lane now has a site manager.
+- Tests and documentation examples use the same names. The report screenshots were taken again with the new data.

@@ -4,7 +4,7 @@ An object-oriented Python application for **GreenRoots Community Association**. 
 
 > **Module:** CPS7002 Software Design and Development – Assessment 2
 > **Author:** Ahmed Hassan
-> **Status:** 🟢 Sprint 4 complete. The Tkinter GUI is working on top of the tested backend (142 automated tests passing). Next: Sprint 5 (optional JSON/CSV export, more UI testing, refactoring).
+> **Status:** 🟢 Software complete: Tkinter GUI (black/beige/light blue/green/zinc theme), CSV export of reports and 70 automated tests passing. Sprint 6 in progress: report and release.
 
 ---
 
@@ -18,7 +18,8 @@ An object-oriented Python application for **GreenRoots Community Association**. 
 | Allocations | Allocate, modify and end allocations, with rules that prevent invalid allocations |
 | Charges | Automatic annual charge with a breakdown (plot rent, facilities levy, concession) |
 | Payments | One-off and instalment payments, simulated processing, receipts |
-| Reporting | Occupancy, outstanding balances, payment history, site summaries |
+| Reporting | Occupancy, outstanding balances, payment history, charges, site summaries |
+| Export | Optional CSV export of reports, only when the user asks |
 | Announcements | Site notices for maintenance, events and closures |
 
 ## Architecture
@@ -43,9 +44,9 @@ greenroots-allotment-system/
 │   ├── demo_data.py           # fictitious demonstration data
 │   ├── common/                # errors, validators, money helpers (used by every layer)
 │   ├── models/                # domain classes
-│   ├── data_access/           # in-memory repositories and ID generator
-│   ├── business/              # services, facade, factory, builder, observer, charge rules
-│   └── presentation/          # Tkinter GUI: main window, BaseView, one view per tab, shared widgets
+│   ├── data_access/           # in-memory repositories, ID generator, optional CSV exporter
+│   ├── business/              # services, facade, factory, observer, charge rules
+│   └── presentation/          # Tkinter GUI: main window, theme, BaseView, one view per tab, shared widgets
 ├── tests/
 │   ├── unit/                  # class-level tests
 │   ├── component/             # service + repository tests
@@ -63,8 +64,8 @@ greenroots-allotment-system/
 ## Requirements
 
 - Python **3.12+**
-- Standard library: `tkinter`, `unittest`, `enum`, `json`, `csv`, `os`, `math`, `random`
-- Optional: `pytest`, `matplotlib` (see `requirements.txt`)
+- Standard library only: `tkinter`, `unittest`, `enum`, `csv`, `os`, `math`, `random` (plus `abc` and `datetime`)
+- Optional: `pytest` (see `requirements.txt`)
 
 ## Running the Application
 
@@ -84,6 +85,8 @@ This opens the **Tkinter GUI** with fictitious demonstration data (3 sites, 12 p
 
 Invalid input or a broken business rule (for example allocating an occupied plot) is never a crash: a message explains what to change.
 
+**Export:** File → *Export report (CSV)*. A personal-data warning is shown first, and files are saved in `exports/` by default (ignored by Git). CSV files open in Excel.
+
 To see the business layer working without the GUI, run the console demonstration:
 
 ```bash
@@ -97,7 +100,7 @@ python -m unittest discover -s tests -t . -v
 # or
 pytest -v
 ```
-142 tests: 69 class (unit), 50 component, 8 application and 15 GUI tests. The GUI tests open hidden windows; on a computer without a display they are skipped. Results, the defect log and the full test catalogue are in [`docs/testing/test_report.md`](docs/testing/test_report.md).
+70 tests: 25 class (unit), 27 component, 7 application and 11 GUI tests. The GUI tests open hidden windows; on a computer without a display they are skipped. Results, the defect log and the full test catalogue are in [`docs/testing/test_report.md`](docs/testing/test_report.md).
 
 ## Development Process
 

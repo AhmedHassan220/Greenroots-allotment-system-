@@ -132,13 +132,11 @@ class ReportsView(BaseView):
             value = overview[key]
             text = format_pence(value) if money else f"{value}%" if key == "occupancy_rate" else str(value)
             self.kpi_labels[key].configure(text=text)
-        rows = []
-        for site in self.facade.list_sites():
-            summary = self.facade.site_summary(site.site_id)
-            rows.append((site.site_id, (site.site_id, summary["name"], summary["manager"], summary["plots"],
-                                        f"{summary['total_area_m2']:g}", f"{summary['occupancy_rate']}%",
-                                        len(summary["plot_holders"]), format_pence(summary["outstanding_pence"]))))
-        self.sites_table.load(rows)
+        summaries = [self.facade.site_summary(site.site_id) for site in self.facade.list_sites()]
+        self.sites_table.load([(s["site_id"], (s["site_id"], s["name"], s["manager"], s["plots"],
+                                               f"{s['total_area_m2']:g}", f"{s['occupancy_rate']}%",
+                                               len(s["plot_holders"]), format_pence(s["outstanding_pence"])))
+                               for s in summaries])
 
     def _refresh_occupancy(self) -> None:
         site_id = id_from_choice(self.occupancy_site.get()) or None

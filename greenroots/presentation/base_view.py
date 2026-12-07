@@ -12,17 +12,10 @@ APP_NAME = "GreenRoots"
 class BaseView(ABC):
     """One tab of the main window.
 
-    * **Template Method:** the constructor fixes the steps - create the frame,
-      call the abstract ``build()`` hook, subscribe to the facade, then call the
-      abstract ``refresh()`` hook. Subclasses only fill in the two hooks.
-    * **Observer:** the view subscribes to the facade. ``update(event)`` refreshes
-      the view when an event listed in ``events`` arrives, so screens never poll.
-    * The view *wraps* a ``ttk.Frame`` instead of inheriting from it, because Tk
-      widgets already have an ``update()`` method that the Observer's
-      ``update(event)`` would hide (composition over inheritance).
-
-    Views only call the facade. They contain no business rules: every rule is
-    checked in the business layer and reported here as a ``GreenRootsError``.
+    * Template Method: the constructor calls build(), subscribes to the facade, then calls refresh().
+    * Observer: update(event) refreshes the view when one of its ``events`` arrives.
+    * It wraps a ttk.Frame instead of inheriting from it, because Tk widgets already have an update() method.
+    Views only call the facade and contain no business rules.
     """
 
     key = "view"                    # name used by MainWindow.show_view()

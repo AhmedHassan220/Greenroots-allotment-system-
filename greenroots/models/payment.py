@@ -1,6 +1,5 @@
 """Payment arrangements, payments and receipts (FR-F1 to FR-F5)."""
 
-from abc import ABC, abstractmethod
 from datetime import date
 
 from greenroots.common.errors import ValidationError
@@ -9,54 +8,29 @@ from greenroots.common.validators import require_date, require_int_in_range, req
 from greenroots.models.enums import PaymentMethod
 
 
-class PaymentPlan(ABC):
-    """How a charge is paid. Template Method: ``instalment_amounts`` contains the
-    splitting algorithm once; subclasses only decide how many instalments."""
+class PaymentPlan:
+    """How a charge is paid: in full (1 payment) or in 2 to 4 instalments (BR-10)."""
 
-    @abstractmethod
-    def instalment_count(self) -> int:
-        """Return the number of instalments."""
-
-    @abstractmethod
-    def describe(self) -> str:
-        """Return a short label for the arrangement."""
-
-    def instalment_amounts(self, total_pence: int) -> list[int]:
-        """Split ``total_pence`` into equal instalments. The last instalment absorbs
-        the remainder (BR-10), e.g. 1000p in 3 -> [333, 333, 334]."""
-        if total_pence < 0:
-            raise ValidationError("Total amount cannot be negative.")
-        count = self.instalment_count()
-        base = total_pence // count
-        amounts = [base] * count
-        amounts[-1] += total_pence - base * count
-        return amounts
-
-
-class OneOffPlan(PaymentPlan):
-    """The whole charge is paid in a single payment."""
-
-    def instalment_count(self) -> int:
-        return 1
-
-    def describe(self) -> str:
-        return "One-off payment"
-
-
-class InstalmentPlan(PaymentPlan):
-    """The charge is paid in 2 to 4 equal instalments (BR-10)."""
-
-    MIN_INSTALMENTS = 2
     MAX_INSTALMENTS = 4
 
-    def __init__(self, count: int) -> None:
-        self._count = require_int_in_range(count, "Number of instalments", self.MIN_INSTALMENTS, self.MAX_INSTALMENTS)
+    def __init__(self, instalments: int = 1) -> None:
+        self._count = require_int_in_range(instalments, "Number of payments", 1, self.MAX_INSTALMENTS)
 
     def instalment_count(self) -> int:
         return self._count
 
     def describe(self) -> str:
-        return f"{self._count} instalments"
+        return "One-off payment" if self._count == 1 else f"{self._count} instalments"
+
+    def instalment_amounts(self, total_pence: int) -> list[int]:
+        """Split the total into equal payments; the last one takes the remainder,
+        e.g. 1000p in 3 -> [333, 333, 334]."""
+        if total_pence < 0:
+            raise ValidationError("Total amount cannot be negative.")
+        base = total_pence // self._count
+        amounts = [base] * self._count
+        amounts[-1] += total_pence - base * self._count
+        return amounts
 
 
 class Payment:
@@ -74,7 +48,7 @@ class Payment:
         self._payment_date = require_date(payment_date, "Payment date")
         self._method = method
         self._instalment_number = require_int_in_range(instalment_number, "Instalment number", 1,
-                                                       InstalmentPlan.MAX_INSTALMENTS)
+                                                       PaymentPlan.MAX_INSTALMENTS)
 
     @property
     def transaction_ref(self) -> str:
@@ -106,7 +80,7 @@ class Payment:
 
 
 class Receipt:
-    """A payment confirmation. Built step by step by ``ReceiptBuilder`` (Builder pattern)."""
+    """A payment confirmation (FR-F5). ``lines`` hold the holder, charge and payment details."""
 
     def __init__(self, receipt_number: str, payment: Payment, issued_on: date, lines: list[str]) -> None:
         if not isinstance(payment, Payment):
