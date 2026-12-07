@@ -46,7 +46,8 @@ class PaymentsView(BaseView):
         top = ttk.Frame(payments_box)
         top.pack(fill="x", pady=(0, PAD))
         toolbar(top, [("View receipt…", self.view_receipt)]).pack(side="left")
-        ttk.Button(top, text="Show all payments", command=self.show_all_payments).pack(side="right")
+        ttk.Button(top, text="Show all payments", style="Secondary.TButton",
+                   command=self.show_all_payments).pack(side="right")
         self.payments_caption = ttk.Label(payments_box, style="Caption.TLabel")
         self.payments_caption.pack(fill="x")
         self.payments_table = DataTable(payments_box, [

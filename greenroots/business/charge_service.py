@@ -16,10 +16,6 @@ class ChargeService:
         self._calculator = calculator
         self._ids = ids
 
-    @property
-    def calculator(self) -> ChargeCalculator:
-        return self._calculator
-
     def create_charge(self, allocation: Allocation, charge_year: int | None = None) -> MaintenanceCharge:
         """Create the annual charge for an allocation (DD-05). One charge per allocation per year."""
         year = charge_year if charge_year is not None else allocation.start_date.year

@@ -32,7 +32,7 @@ class PlotHoldersView(BaseView):
         self.membership_filter.set(ALL)
         self.membership_filter.bind("<<ComboboxSelected>>", lambda _event: self.refresh())
         self.membership_filter.pack(side="left", padx=PAD)
-        ttk.Button(search_bar, text="Clear", command=self.clear_filters).pack(side="left")
+        ttk.Button(search_bar, text="Clear", style="Secondary.TButton", command=self.clear_filters).pack(side="left")
 
         toolbar(self.frame, [("Register plot holder…", self.register_holder), ("Edit…", self.edit_holder),
                              ("Remove", self.remove_holder),

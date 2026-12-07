@@ -10,7 +10,23 @@ from greenroots.business.charge_service import ChargeService
 from greenroots.business.payment_service import PaymentService
 from greenroots.business.plot_holder_service import PlotHolderService
 from greenroots.business.site_service import SiteService
+from greenroots.common.money import pence_to_pounds_text
 from greenroots.models.enums import PlotStatus
+
+
+def rows_for_csv(rows: list[dict]) -> list[dict]:
+    """Prepare report rows for a CSV file: every ``*_pence`` column becomes a ``*_gbp`` column
+    with a plain decimal number (e.g. ``total_gbp = 115.00``), which spreadsheets can add up."""
+    prepared = []
+    for row in rows:
+        clean = {}
+        for key, value in row.items():
+            if key.endswith("_pence"):
+                clean[key[:-len("_pence")] + "_gbp"] = pence_to_pounds_text(value)
+            else:
+                clean[key] = value
+        prepared.append(clean)
+    return prepared
 
 
 class ReportService:

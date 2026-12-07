@@ -5,7 +5,7 @@ several services, and as the Observer subject that tells the views to refresh.
 
 from datetime import date
 
-from greenroots.common.errors import BusinessRuleError
+from greenroots.common.errors import BusinessRuleError, ValidationError
 from greenroots.common.money import format_pence
 from greenroots.business.allocation_service import AllocationService
 from greenroots.business.announcement_service import AnnouncementService
@@ -13,8 +13,9 @@ from greenroots.business.charge_service import ChargeService
 from greenroots.business.observer import Observable
 from greenroots.business.payment_service import PaymentService
 from greenroots.business.plot_holder_service import PlotHolderService
-from greenroots.business.report_service import ReportService
+from greenroots.business.report_service import ReportService, rows_for_csv
 from greenroots.business.site_service import SiteService
+from greenroots.data_access.exporter import DataExporter
 
 # Events sent to observers (views refresh when an event they care about arrives)
 SITES_CHANGED = "sites_changed"
@@ -29,8 +30,10 @@ class GreenRootsFacade(Observable):
 
     def __init__(self, sites: SiteService, holders: PlotHolderService, allocations: AllocationService,
                  charges: ChargeService, payments: PaymentService, reports: ReportService,
-                 announcements: AnnouncementService, today_provider=date.today) -> None:
+                 announcements: AnnouncementService, today_provider=date.today,
+                 exporter: DataExporter | None = None) -> None:
         super().__init__()
+        self._exporter = exporter if exporter is not None else DataExporter()
         self._today = today_provider  # the same injected clock as the services, so the GUI's default dates match
         self.sites = sites
         self.holders = holders
@@ -293,3 +296,15 @@ class GreenRootsFacade(Observable):
         if site_id:
             return self.announcements.for_site(site_id)
         return self.announcements.list_all(category)
+
+    # ============================================================== export
+    CSV_REPORTS = ("occupancy", "outstanding_balances", "payment_history", "charges")
+
+    def export_report_csv(self, report, path):
+        """FR-I3: write one report (see ``CSV_REPORTS``) to a CSV file. Returns (full path, number of rows)."""
+        builders = {"occupancy": self.reports.occupancy, "outstanding_balances": self.reports.outstanding_balances,
+                    "payment_history": self.reports.payment_history, "charges": self.reports.charges_report}
+        if report not in builders:
+            raise ValidationError(f"Unknown report '{report}'. Choose one of: {', '.join(self.CSV_REPORTS)}.")
+        rows = rows_for_csv(builders[report]())
+        return self._exporter.export_csv(path, rows), len(rows)

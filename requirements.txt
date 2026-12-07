@@ -1,4 +1,3 @@
-# Optional third-party packages permitted by the CPS7002 assessment brief.
+# Optional third-party package permitted by the CPS7002 assessment brief.
 # The application itself runs on the Python 3.12+ standard library only.
 pytest>=8.0
-matplotlib>=3.8

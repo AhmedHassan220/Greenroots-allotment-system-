@@ -1,9 +1,10 @@
 """The main application window: a header, one tab per screen and a status bar."""
 
+import os
 import tkinter as tk
-from tkinter import font as tkfont
-from tkinter import messagebox, ttk
+from tkinter import filedialog, messagebox, ttk
 
+from greenroots.common.errors import GreenRootsError
 from greenroots.common.money import format_pence
 from greenroots.presentation.allocations_view import AllocationsView
 from greenroots.presentation.announcements_view import AnnouncementsView
@@ -12,15 +13,20 @@ from greenroots.presentation.payments_view import PaymentsView
 from greenroots.presentation.plot_holders_view import PlotHoldersView
 from greenroots.presentation.reports_view import ReportsView
 from greenroots.presentation.sites_view import SitesView
+from greenroots.presentation.theme import apply_theme
 
 APP_TITLE = "GreenRoots Allotment Management System"
-GREEN = "#2e7d32"
-DARK_GREEN = "#1b5e20"
-PALE_GREEN = "#e8f5e9"
+EXPORT_FOLDER = "exports"   # excluded from Git in .gitignore, because exports contain personal data
+CSV_REPORT_LABELS = {"occupancy": "Occupancy", "outstanding_balances": "Outstanding balances",
+                     "payment_history": "Payment history", "charges": "Charges"}
+PRIVACY_WARNING = ("The export contains personal data (plot holders' names).\n\n"
+                   "Save it only where it will be kept safe, do not share it, and delete it when it is no longer "
+                   "needed (UK GDPR). Continue?")
 
 ABOUT_TEXT = (f"{APP_TITLE}\n\nManages allotment sites, plots, plot holders, allocations, maintenance "
               "charges, payments and announcements for GreenRoots Community Association.\n\n"
-              "All data is held in memory only and is lost when the program closes.\n"
+              "All data is held in memory only and is lost when the program closes. "
+              "Use File > Export report (CSV) to save a copy of a report.\n"
               "The demonstration data is fictitious.\n\nCPS7002 Software Design and Development - Assessment 2")
 
 RULES_TEXT = ("Main business rules\n\n"
@@ -31,33 +37,6 @@ RULES_TEXT = ("Main business rules\n\n"
               "- A charge is paid in full or in 2 to 4 instalments; each payment must equal the amount due.\n"
               "- A site with occupied plots, an occupied plot, or a plot holder who has a plot or owes money "
               "cannot be removed.")
-
-
-def apply_theme(root: tk.Tk) -> None:
-    """One consistent look on Windows, macOS and Linux (the 'clam' theme is available everywhere)."""
-    style = ttk.Style(root)
-    if "clam" in style.theme_names():
-        style.theme_use("clam")
-    family = tkfont.nametofont("TkDefaultFont").actual("family")
-    style.configure(".", font=(family, 10))
-    style.configure("Header.TFrame", background=GREEN)
-    style.configure("Header.TLabel", background=GREEN, foreground="white", font=(family, 16, "bold"))
-    style.configure("SubHeader.TLabel", background=GREEN, foreground="#c8e6c9", font=(family, 10))
-    style.configure("Status.TLabel", background="#eeeeee", foreground="#333333", padding=(10, 4))
-    style.configure("Caption.TLabel", foreground="#555555", padding=(0, 0, 0, 4))
-    style.configure("Hint.TLabel", foreground="#666666", font=(family, 9))
-    style.configure("Info.TLabel", foreground=DARK_GREEN)
-    style.configure("Section.TLabel", font=(family, 11, "bold"), foreground=DARK_GREEN)
-    style.configure("Card.TFrame", background=PALE_GREEN, relief="solid", borderwidth=1)
-    style.configure("CardTitle.TLabel", background=PALE_GREEN, foreground="#4e6b4f", font=(family, 9))
-    style.configure("CardValue.TLabel", background=PALE_GREEN, foreground=DARK_GREEN, font=(family, 16, "bold"))
-    style.configure("TLabelframe.Label", font=(family, 10, "bold"), foreground=DARK_GREEN)
-    style.configure("TNotebook.Tab", padding=(12, 5))
-    style.configure("Treeview", rowheight=24)
-    style.configure("Treeview.Heading", font=(family, 10, "bold"), background="#dfe8df")
-    style.map("Treeview", background=[("selected", GREEN)], foreground=[("selected", "white")])
-    style.configure("Accent.TButton", foreground="white", background=GREEN)
-    style.map("Accent.TButton", background=[("active", DARK_GREEN), ("pressed", DARK_GREEN)])
 
 
 class MainWindow:
@@ -96,6 +75,11 @@ class MainWindow:
     def _build_menu(self) -> None:
         menu = tk.Menu(self.root)
         file_menu = tk.Menu(menu, tearoff=False)
+        csv_menu = tk.Menu(file_menu, tearoff=False)
+        for report, label in CSV_REPORT_LABELS.items():
+            csv_menu.add_command(label=f"{label}…", command=lambda r=report: self.export_csv(r))
+        file_menu.add_cascade(label="Export report (CSV)", menu=csv_menu)
+        file_menu.add_separator()
         file_menu.add_command(label="Exit", command=self.close)
         menu.add_cascade(label="File", menu=file_menu)
         go_menu = tk.Menu(menu, tearoff=False)
@@ -111,11 +95,15 @@ class MainWindow:
         self.root.configure(menu=menu)
 
     def _build_header(self) -> None:
-        header = ttk.Frame(self.root, style="Header.TFrame", padding=(16, 10))
+        """A black banner with the title centred, and a thin green stripe under it."""
+        header = ttk.Frame(self.root, style="Header.TFrame", padding=(16, 12))
         header.pack(fill="x")
-        ttk.Label(header, text="GreenRoots Allotment Management", style="Header.TLabel").pack(anchor="w")
+        self.title_label = ttk.Label(header, text="GreenRoots Allotment Management", style="Header.TLabel",
+                                     anchor="center", justify="center")
+        self.title_label.pack(fill="x")
         ttk.Label(header, text="GreenRoots Community Association  ·  site, plot, membership and payment records",
-                  style="SubHeader.TLabel").pack(anchor="w")
+                  style="SubHeader.TLabel", anchor="center", justify="center").pack(fill="x")
+        ttk.Frame(self.root, style="HeaderStripe.TFrame", height=4).pack(fill="x")
 
     def refresh_status(self, _event: str | None = None) -> None:
         o = self.facade.system_overview()
@@ -123,6 +111,31 @@ class MainWindow:
             f"{o['sites']} sites   ·   {o['plots']} plots ({o['occupied']} occupied, {o['available']} available, "
             f"{o['unavailable']} unavailable)   ·   occupancy {o['occupancy_rate']}%   ·   "
             f"{o['plot_holders']} plot holders   ·   outstanding {format_pence(o['outstanding_pence'])}"))
+
+    # ------------------------------------------------------------- export (FR-I3)
+    def _ask_export_path(self, title: str, default_name: str, extension: str, kind: str) -> str:
+        """Warn about personal data, then ask where to save. Returns '' if the user cancels."""
+        if not messagebox.askokcancel("Personal data", PRIVACY_WARNING, parent=self.root):
+            return ""
+        folder = os.path.abspath(EXPORT_FOLDER)
+        os.makedirs(folder, exist_ok=True)
+        return filedialog.asksaveasfilename(parent=self.root, title=title, initialdir=folder,
+                                            initialfile=default_name, defaultextension=extension,
+                                            filetypes=[(kind, "*" + extension), ("All files", "*.*")])
+
+    def export_csv(self, report: str) -> str:
+        """Export one report to a CSV file chosen by the user. Returns the path ('' if cancelled)."""
+        path = self._ask_export_path(f"Export {CSV_REPORT_LABELS[report].lower()} report",
+                                     f"greenroots_{report}_{self.facade.today().isoformat()}.csv", ".csv", "CSV files")
+        if not path:
+            return ""
+        try:
+            saved, count = self.facade.export_report_csv(report, path)
+        except GreenRootsError as error:
+            messagebox.showerror(APP_NAME, str(error), parent=self.root)
+            return ""
+        messagebox.showinfo(APP_NAME, f"{count} row(s) exported to:\n{saved}\n\nIt opens in Excel.", parent=self.root)
+        return saved
 
     def show_view(self, key: str) -> None:
         self.notebook.select(self.views[key].frame)

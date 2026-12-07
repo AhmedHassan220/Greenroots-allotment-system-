@@ -36,3 +36,7 @@ class AllocationLimitError(BusinessRuleError):
 
 class PaymentError(BusinessRuleError):
     """A payment is invalid, does not match the plan, or was declined."""
+
+
+class DataExportError(GreenRootsError):
+    """An export file could not be written (e.g. the folder is missing or read-only)."""

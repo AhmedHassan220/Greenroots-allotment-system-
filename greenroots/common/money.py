@@ -25,6 +25,13 @@ def format_pence(pence: int) -> str:
     return f"{sign}£{pounds:,}.{rest:02d}"
 
 
+def pence_to_pounds_text(pence: int) -> str:
+    """Pence as a plain number of pounds for export files, e.g. 11500 -> '115.00', -250 -> '-2.50'."""
+    sign = "-" if pence < 0 else ""
+    pounds, rest = divmod(abs(int(pence)), 100)
+    return f"{sign}{pounds}.{rest:02d}"
+
+
 def pounds_to_pence(value) -> int:
     """Convert user input such as '12.50', '£1,200' or 7 into pence (1250, 120000, 700).
 
