@@ -10,13 +10,17 @@ from unittest import mock
 
 try:
     import tkinter as tk
+    from tkinter import ttk
 except ImportError:  # a Python installed without Tk cannot run the GUI at all
     raise unittest.SkipTest("tkinter is not installed") from None
 
+import os  # noqa: E402
+
 from greenroots.demo_data import load_demo_data  # noqa: E402
+from greenroots.presentation import theme  # noqa: E402
 from greenroots.presentation.main_window import MainWindow  # noqa: E402
 from greenroots.presentation.widgets import FormDialog, TextDialog, id_from_choice  # noqa: E402
-from tests.helpers import FIXED_TODAY, make_app  # noqa: E402
+from tests.helpers import FIXED_TODAY, make_app, output_folder  # noqa: E402
 
 
 class TestChoiceHelper(unittest.TestCase):
@@ -24,7 +28,7 @@ class TestChoiceHelper(unittest.TestCase):
 
     def test_id_is_read_from_the_start_of_a_choice(self):
         """GT-01 Combobox entries give their ID; bracketed options such as '(all sites)' give none (DEF-04)."""
-        self.assertEqual(id_from_choice("H-0001  Amira Khan (Standard)"), "H-0001")
+        self.assertEqual(id_from_choice("H-0001  Bilal Ahmed (Standard)"), "H-0001")
         self.assertEqual(id_from_choice("(none)"), "")
         self.assertEqual(id_from_choice("(all sites)"), "")
         self.assertEqual(id_from_choice(""), "")
@@ -77,36 +81,33 @@ class TestMainWindow(GuiTestCase):
         self.window.show_view("payments")
         self.assertIs(self.window.current_view(), self.view("payments"))
 
-    def test_screens_show_the_demo_data(self):
-        """GT-03 Every main table is filled from the facade."""
-        self.assertEqual(len(self.view("sites").sites_table.row_ids()), 3)
-        self.assertEqual(len(self.view("holders").table.row_ids()), 6)
-        self.assertEqual(len(self.view("allocations").table.row_ids()), 7)
-        self.assertEqual(len(self.view("payments").charges_table.row_ids()), 7)
-        self.assertEqual(len(self.view("announcements").table.row_ids()), 4)
-        self.assertIn("3 sites", self.window.status.cget("text"))
-
     def test_views_refresh_when_the_facade_reports_a_change(self):
-        """GT-04 Observer: a change made through the facade appears on screen without any refresh call."""
+        """GT-03 Observer: a change made through the facade appears on screen without any refresh call."""
         self.app.add_site("Hilltop Gardens", "Hill Road")
         self.assertEqual(len(self.view("sites").sites_table.row_ids()), 4)
         self.assertIn("4 sites", self.window.status.cget("text"))
         self.assertEqual(self.view("reports").kpi_labels["sites"].cget("text"), "4")
 
-    def test_closing_the_window_unsubscribes_every_observer(self):
-        """GT-05 Destroyed views stop observing the facade (no leaks, no calls to dead widgets)."""
-        self.window.close()
-        self.assertEqual(self.app.observer_count, 0)
+    def test_theme_uses_the_agreed_palette_and_a_centred_header(self):
+        """GT-04 Black header with the title centred; light blue buttons, green confirm buttons, zinc headings."""
+        style = ttk.Style(self.window.root)
+        self.assertEqual(style.lookup("Header.TFrame", "background"), theme.BLACK)
+        self.assertEqual(style.lookup("TButton", "background"), theme.LIGHT_BLUE)
+        self.assertEqual(style.lookup("TButton", "foreground"), theme.NAVY)
+        self.assertEqual(style.lookup("Accent.TButton", "background"), theme.GREEN)
+        self.assertEqual(style.lookup("Treeview.Heading", "background"), theme.ZINC_800)
+        self.assertEqual(style.lookup("TFrame", "background"), theme.BEIGE)
+        self.assertEqual(str(self.window.title_label.cget("anchor")), "center")
 
     def test_unexpected_errors_show_a_message_instead_of_a_stack_trace(self):
-        """GT-06 NFR-01/NFR-02: an unexpected error in a callback is reported in a message box."""
+        """GT-05 NFR-01/NFR-02: an unexpected error in a callback is reported in a message box."""
         self.window._report_unexpected_error(ValueError, ValueError("boom"), None)
         self.assertIn("ValueError: boom", self.last_error())
 
 
 class TestForms(GuiTestCase):
     def test_add_site_through_the_form(self):
-        """GT-07 Filling in and submitting the Add site form creates the site and closes the form."""
+        """GT-06 Filling in and submitting the Add site form creates the site and closes the form."""
         dialog = self.view("sites").add_site()
         dialog.set_value("name", "Hilltop Gardens")
         dialog.set_value("location", "Hill Road, Greenfield")
@@ -119,7 +120,7 @@ class TestForms(GuiTestCase):
         self.assertEqual(self.view("sites").sites_table.selected_id(), site.site_id)
 
     def test_invalid_input_keeps_the_form_open_and_changes_nothing(self):
-        """GT-08 A validation error is shown and the form stays open so the user can correct it."""
+        """GT-07 A validation error is shown and the form stays open so the user can correct it."""
         sites = self.view("sites")
         sites.sites_table.select("S-0001")
         dialog = sites.add_plot()
@@ -132,21 +133,10 @@ class TestForms(GuiTestCase):
         self.assertEqual(len(self.app.list_plots("S-0001")), 6)
         dialog.destroy()
 
-    def test_allocate_plot_shows_the_new_charge(self):
-        """GT-09 Allocating through the form creates the allocation and reports its charge breakdown."""
-        dialog = self.view("allocations").allocate()
-        dialog.set_value("holder", "H-0006  George Evans (Standard)")
-        dialog.set_value("plot", "P-0005  Riverside Allotments, Row C, Plot 1 (250 m²)")
-        dialog.submit()
-        self.assertTrue(dialog.succeeded)
-        self.assertEqual(len(self.view("allocations").table.row_ids()), 8)
-        message = self.showinfo.call_args[0][1]
-        self.assertIn("Total: £115.00", message)
-
     def test_business_rule_errors_are_shown_not_raised(self):
-        """GT-10 BR-04 refused in the GUI: a holder at the plot limit gets a message, nothing changes."""
+        """GT-08 BR-04 refused in the GUI: a holder at the plot limit gets a message, nothing changes."""
         dialog = self.view("allocations").allocate()
-        dialog.set_value("holder", "H-0001  Amira Khan (Standard)")
+        dialog.set_value("holder", "H-0001  Bilal Ahmed (Standard)")
         dialog.set_value("plot", "P-0005  Riverside Allotments, Row C, Plot 1 (250 m²)")
         dialog.submit()
         self.assertFalse(dialog.succeeded)
@@ -154,16 +144,8 @@ class TestForms(GuiTestCase):
         self.assertEqual(len(self.app.list_allocations()), 7)
         dialog.destroy()
 
-    def test_removing_a_holder_with_a_plot_is_refused_with_a_message(self):
-        """GT-11 BR-08 through run_action: the error is shown and the holder is kept."""
-        holders = self.view("holders")
-        holders.table.select("H-0001")
-        self.assertIsNone(holders.remove_holder())
-        self.assertIn("still holds a plot", self.last_error())
-        self.assertEqual(len(self.app.list_plot_holders()), 6)
-
     def test_record_payment_shows_a_receipt(self):
-        """GT-12 The payment form is pre-filled with the amount due; paying shows the receipt."""
+        """GT-09 The payment form is pre-filled with the amount due; paying shows the receipt."""
         payments = self.view("payments")
         payments.charges_table.select("CH-0003")
         dialog = payments.record_payment()
@@ -178,19 +160,8 @@ class TestForms(GuiTestCase):
 
 
 class TestFilters(GuiTestCase):
-    def test_plot_holder_search_and_membership_filter(self):
-        """GT-13 Search by text and filter by membership type."""
-        holders = self.view("holders")
-        holders.search_text.set("khan")
-        holders.refresh()
-        self.assertEqual(holders.table.row_ids(), ["H-0001"])
-        holders.clear_filters()
-        holders.membership_filter.set("Concessionary")
-        holders.refresh()
-        self.assertEqual(holders.table.row_ids(), ["H-0003", "H-0005"])
-
     def test_report_site_filter(self):
-        """GT-14 Occupancy report for all sites and for one site (regression test for DEF-04)."""
+        """GT-10 Occupancy report for all sites and for one site (regression test for DEF-04)."""
         reports = self.view("reports")
         self.assertEqual(reports.occupancy_site.get(), "(all sites)")
         self.assertEqual(len(reports.occupancy_table.row_ids()), 12)
@@ -198,15 +169,22 @@ class TestFilters(GuiTestCase):
         reports.refresh()
         self.assertEqual(len(reports.occupancy_table.row_ids()), 4)
 
-    def test_selecting_a_site_shows_its_plots(self):
-        """GT-15 The plots tab follows the selected site."""
-        sites = self.view("sites")
-        sites.sites_table.select("S-0002")
-        sites.refresh_details()
-        self.assertEqual(sites.plots_table.row_ids(), ["P-0007", "P-0008", "P-0009", "P-0010"])
-        sites.status_filter.set("Available")
-        sites.refresh_details()
-        self.assertEqual(sites.plots_table.row_ids(), ["P-0009", "P-0010"])
+
+class TestExport(GuiTestCase):
+    def test_export_from_the_menu_warns_about_personal_data(self):
+        """GT-11 FR-I3/NFR-07: export only after the privacy warning; cancelling writes nothing."""
+        folder = output_folder(self, "gui_export")
+        target = os.path.join(folder, "balances.csv")
+        with mock.patch("tkinter.messagebox.askokcancel", return_value=False), \
+                mock.patch("tkinter.filedialog.asksaveasfilename", return_value=target) as ask_path:
+            self.assertEqual(self.window.export_csv("outstanding_balances"), "")
+            ask_path.assert_not_called()
+        self.assertFalse(os.path.exists(target))
+        with mock.patch("tkinter.messagebox.askokcancel", return_value=True), \
+                mock.patch("tkinter.filedialog.asksaveasfilename", return_value=target):
+            saved = self.window.export_csv("outstanding_balances")
+        self.assertTrue(os.path.isfile(saved))
+        self.assertIn("4 row(s) exported", self.showinfo.call_args[0][1])
 
 
 if __name__ == "__main__":

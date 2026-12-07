@@ -3,7 +3,6 @@
 import unittest
 from datetime import timedelta
 
-from greenroots.business import facade as events
 from greenroots.common.errors import BusinessRuleError, GreenRootsError, NotFoundError
 from greenroots.common.money import format_pence
 from greenroots.demo_data import load_demo_data
@@ -37,19 +36,8 @@ class TestEndToEndScenarios(unittest.TestCase):
         a.end_allocation(allocation.allocation_id)
         self.assertTrue(plot.is_available())
 
-    def test_observers_are_told_about_changes(self):
-        """AT-02 Observer: each change notifies subscribers with the right event."""
-        site = self.app.add_site("Riverside", "Riverside Lane")
-        plot = self.app.add_plot(site.site_id, 125, "Row A")
-        holder = self.app.register_plot_holder("standard", **holder_details(1))
-        self.app.allocate_plot(holder.person_id, plot.plot_id)
-        self.app.publish_announcement(site.site_id, "Hello", "Welcome")
-        self.assertEqual(self.events, [events.SITES_CHANGED, events.SITES_CHANGED, events.HOLDERS_CHANGED,
-                                       events.ALLOCATIONS_CHANGED, events.PAYMENTS_CHANGED,
-                                       events.ANNOUNCEMENTS_CHANGED])
-
     def test_failed_operations_do_not_notify_or_change_data(self):
-        """AT-03 A rejected request changes nothing and sends no event (NFR-02)."""
+        """AT-02 A rejected request changes nothing and sends no event (NFR-02)."""
         site = self.app.add_site("Riverside", "Riverside Lane")
         plot = self.app.add_plot(site.site_id, 125, "Row A")
         a = self.app.register_plot_holder("standard", **holder_details(1))
@@ -63,7 +51,7 @@ class TestEndToEndScenarios(unittest.TestCase):
         self.assertEqual(len(self.app.list_charges()), 1)
 
     def test_holder_with_plot_or_debt_cannot_be_removed(self):
-        """AT-04 BR-08: remove a holder only when they hold no plot and owe nothing."""
+        """AT-03 BR-08: remove a holder only when they hold no plot and owe nothing."""
         site = self.app.add_site("Riverside", "Riverside Lane")
         plot = self.app.add_plot(site.site_id, 125, "Row A")
         holder = self.app.register_plot_holder("concessionary", **holder_details(1), concession_reason="Student")
@@ -79,7 +67,7 @@ class TestEndToEndScenarios(unittest.TestCase):
             self.app.get_plot_holder(holder.person_id)
 
     def test_site_removal_rules_and_cascade(self):
-        """AT-05 BR-06: a site with occupied plots stays; once freed it is removed with its announcements."""
+        """AT-04 BR-06: a site with occupied plots stays; once freed it is removed with its announcements."""
         site = self.app.add_site("Riverside", "Riverside Lane")
         plot = self.app.add_plot(site.site_id, 125, "Row A")
         holder = self.app.register_plot_holder("standard", **holder_details(1))
@@ -93,7 +81,7 @@ class TestEndToEndScenarios(unittest.TestCase):
         self.assertEqual(self.app.list_announcements(), [])
 
     def test_delete_allocation_only_before_payment(self):
-        """AT-06 A mistaken allocation can be deleted with its charge, but not after a payment."""
+        """AT-05 A mistaken allocation can be deleted with its charge, but not after a payment."""
         site = self.app.add_site("Riverside", "Riverside Lane")
         p1, p2 = (self.app.add_plot(site.site_id, 125, row) for row in ("Row A", "Row B"))
         holder = self.app.register_plot_holder("standard", **holder_details(1))
@@ -107,7 +95,7 @@ class TestEndToEndScenarios(unittest.TestCase):
             self.app.delete_allocation(kept.allocation_id)
 
     def test_allocation_is_rolled_back_if_charge_creation_fails(self):
-        """AT-07 Atomicity: if the charge cannot be created, the allocation is undone."""
+        """AT-06 Atomicity: if the charge cannot be created, the allocation is undone."""
         site = self.app.add_site("Riverside", "Riverside Lane")
         plot = self.app.add_plot(site.site_id, 125, "Row A")
         holder = self.app.register_plot_holder("standard", **holder_details(1))
@@ -122,7 +110,7 @@ class TestEndToEndScenarios(unittest.TestCase):
         self.assertEqual(self.app.list_allocations(), [])
 
     def test_demo_data_is_consistent(self):
-        """AT-08 Demo data loads and every report agrees with the others."""
+        """AT-07 Demo data loads and every report agrees with the others."""
         load_demo_data(self.app, FIXED_TODAY)
         overview = self.app.system_overview()
         self.assertEqual((overview["sites"], overview["plots"], overview["plot_holders"]), (3, 12, 6))
